@@ -43,10 +43,10 @@ export function SubstitutionBench({
                       <Image
                         src={player.avatarUrl}
                         alt={player.playerName}
-                        width={48}
-                        height={48}
-                        className="rounded-full border-2 border-primary/50"
-                        data-ai-hint="player avatar"
+                        width={60}
+                        height={80}
+                        className="rounded-md border-2 border-primary/50 object-cover object-top"
+                        data-ai-hint="player portrait"
                       />
                       <p className="mt-2 text-sm font-semibold truncate w-full">{player.playerName}</p>
                       <p className="text-xs text-muted-foreground">{player.position}</p>

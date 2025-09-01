@@ -59,10 +59,10 @@ export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0, rotati
         <Image
           src={player.avatarUrl}
           alt={player.playerName}
-          width={48}
-          height={48}
-          className="rounded-full border-2 border-primary/50 mx-auto transition-transform duration-300 group-hover:scale-110"
-          data-ai-hint="player avatar"
+          width={60}
+          height={80}
+          className="rounded-md border-2 border-primary/50 mx-auto object-cover object-top transition-transform duration-300 group-hover:scale-110"
+          data-ai-hint="player portrait"
         />
         <Badge 
             variant="secondary" 
