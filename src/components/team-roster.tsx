@@ -26,7 +26,7 @@ const positionToGroup: {[key: string]: string} = {
 
 export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps) {
   const [dropTargetId, setDropTargetId] = useState<number | null>(null);
-  const [rotationX, setRotationX] = useState(70);
+  const [rotationY, setRotationY] = useState(0);
 
   const playersByGroup = players.reduce((acc, player) => {
     const group = positionToGroup[player.position] || 'MID';
@@ -98,6 +98,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
                 player={player}
                 onDrop={handleDrop}
                 isDropTarget={dropTargetId === player.id}
+                rotationY={rotationY}
               />
             </div>
           ))}
@@ -116,12 +117,12 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
                 </CardDescription>
             </div>
             <div className="flex items-center gap-4 w-48">
-                <span className="text-sm text-muted-foreground">3D View</span>
+                <span className="text-sm text-muted-foreground">360° View</span>
                 <Slider 
-                    defaultValue={[rotationX]} 
-                    max={90} 
+                    defaultValue={[rotationY]} 
+                    max={360} 
                     step={1}
-                    onValueChange={([value]) => setRotationX(value)}
+                    onValueChange={([value]) => setRotationY(value)}
                 />
             </div>
         </CardHeader>
@@ -131,7 +132,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         )}
         style={{ 
             transformStyle: "preserve-3d",
-            transform: `rotateX(${rotationX}deg) scale(0.8)`
+            transform: `rotateX(70deg) rotateY(${rotationY}deg) scale(0.8)`
         }}
         onDragLeave={handleDragLeaveField}
       >
