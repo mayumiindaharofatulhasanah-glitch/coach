@@ -51,16 +51,13 @@ export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
         isDropTarget ? "ring-2 ring-accent" : "ring-1 ring-border",
         "relative group"
       )}
-      style={{
-        transformStyle: "preserve-3d",
-      }}
     >
       <CardContent className="p-2 text-center relative">
         <Image
           src={player.avatarUrl}
           alt={player.playerName}
-          width={60}
-          height={80}
+          width={80}
+          height={100}
           className="rounded-md border-2 border-primary/50 mx-auto object-cover object-top transition-transform duration-300 group-hover:scale-110"
           data-ai-hint="player portrait"
         />
