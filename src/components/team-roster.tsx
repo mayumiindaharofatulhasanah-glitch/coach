@@ -1,13 +1,14 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { Player } from "@/lib/types";
 import { PlayerCard } from "./player-card";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import type { FormationLayout } from "@/lib/types";
 import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 
 interface TeamRosterProps {
@@ -28,6 +29,8 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   const [dropTargetId, setDropTargetId] = useState<number | null>(null);
   const [rotationY, setRotationY] = useState(0);
   const [rotationX, setRotationX] = useState(70);
+  const isMobile = useIsMobile();
+  const dragStartRef = useRef<{ x: number; y: number; rotX: number; rotY: number } | null>(null);
 
   const playersByGroup = players.reduce((acc, player) => {
     const group = positionToGroup[player.position] || 'MID';
@@ -49,6 +52,36 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   const handleDragLeaveField = (e: React.DragEvent) => {
     setDropTargetId(null);
   };
+  
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isMobile) return;
+    const touch = e.touches[0];
+    dragStartRef.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      rotX: rotationX,
+      rotY: rotationY,
+    };
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!isMobile || !dragStartRef.current) return;
+    const touch = e.touches[0];
+    const deltaX = touch.clientX - dragStartRef.current.x;
+    const deltaY = touch.clientY - dragStartRef.current.y;
+
+    const newRotationY = dragStartRef.current.rotY + deltaX * 0.5;
+    const newRotationX = Math.max(0, Math.min(90, dragStartRef.current.rotX - deltaY * 0.5));
+    
+    setRotationY(newRotationY);
+    setRotationX(newRotationX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!isMobile) return;
+    dragStartRef.current = null;
+  };
+
 
   const renderFormation = () => {
     let playerIndex = 0;
@@ -115,40 +148,48 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
             <div>
                 <CardTitle>On The Field</CardTitle>
                 <CardDescription>
-                Drag players from the bench to substitute.
+                Drag players to sub.
+                {!isMobile && " Use sliders to rotate."}
+                {isMobile && " Swipe to rotate."}
                 </CardDescription>
             </div>
-            <div className="flex items-center gap-4 w-64">
-                <div className="flex-1">
-                    <span className="text-xs text-muted-foreground">Tilt</span>
-                    <Slider 
-                        defaultValue={[rotationX]} 
-                        max={90} 
-                        min={0}
-                        step={1}
-                        onValueChange={([value]) => setRotationX(value)}
-                    />
-                </div>
-                <div className="flex-1">
-                    <span className="text-xs text-muted-foreground">Rotate</span>
-                    <Slider 
-                        defaultValue={[rotationY]} 
-                        max={360} 
-                        step={1}
-                        onValueChange={([value]) => setRotationY(value)}
-                    />
-                </div>
-            </div>
+            {!isMobile && (
+              <div className="flex items-center gap-4 w-64">
+                  <div className="flex-1">
+                      <span className="text-xs text-muted-foreground">Tilt</span>
+                      <Slider 
+                          value={[rotationX]} 
+                          max={90} 
+                          min={0}
+                          step={1}
+                          onValueChange={([value]) => setRotationX(value)}
+                      />
+                  </div>
+                  <div className="flex-1">
+                      <span className="text-xs text-muted-foreground">Rotate</span>
+                      <Slider 
+                          value={[rotationY]} 
+                          max={360} 
+                          step={1}
+                          onValueChange={([value]) => setRotationY(value)}
+                      />
+                  </div>
+              </div>
+            )}
         </CardHeader>
       <CardContent 
         className={cn(
-            "p-4 transition-transform duration-200 ease-in-out"
+            "p-4 transition-transform duration-200 ease-in-out touch-none",
+            isMobile ? "cursor-grab active:cursor-grabbing" : ""
         )}
         style={{ 
             transformStyle: "preserve-3d",
             transform: `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`
         }}
         onDragLeave={handleDragLeaveField}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
       >
         <div 
           className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-br p-4 rounded-lg border-2 border-green-500/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around"
