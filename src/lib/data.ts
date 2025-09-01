@@ -1,4 +1,4 @@
-import type { Player, MatchEvent, Formations } from './types';
+import type { Player, Formations } from './types';
 
 export const initialPlayers: Player[] = [
   // On Field Players
@@ -21,12 +21,6 @@ export const initialPlayers: Player[] = [
   { id: 15, playerName: 'C. Jones', position: 'MID', jerseyNumber: 17, avatarUrl: 'https://picsum.photos/seed/15/100', passCompletionRate: 91, tackles: 0, distanceCovered: 0, energyLevel: 100, onBench: true },
   { id: 16, playerName: 'C. Gakpo', position: 'FWD', jerseyNumber: 18, avatarUrl: 'https://picsum.photos/seed/16/100', passCompletionRate: 79, tackles: 0, distanceCovered: 0, energyLevel: 100, onBench: true },
   { id: 17, playerName: 'D. Jota', position: 'FWD', jerseyNumber: 20, avatarUrl: 'https://picsum.photos/seed/17/100', passCompletionRate: 82, tackles: 0, distanceCovered: 0, energyLevel: 100, onBench: true },
-];
-
-export const matchEvents: MatchEvent[] = [
-    { time: "15'", type: 'goal', description: 'M. Salah scores a penalty.' },
-    { time: "32'", type: 'yellow-card', description: 'A. Mac Allister receives a yellow card.' },
-    { time: "58'", type: 'goal', description: 'Opponent scores an equalizer.' },
 ];
 
 export const formations: Formations = {

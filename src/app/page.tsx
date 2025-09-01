@@ -3,10 +3,9 @@
 
 import { useState } from "react";
 import type { Player } from "@/lib/types";
-import { initialPlayers, matchEvents as initialMatchEvents, formations } from "@/lib/data";
+import { initialPlayers, formations } from "@/lib/data";
 import { TeamRoster } from "@/components/team-roster";
 import { SubstitutionBench } from "@/components/substitution-bench";
-import { MatchTimeline } from "@/components/match-timeline";
 import { SubstitutionSuggestionTool } from "@/components/substitution-suggestion-tool";
 import { ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -21,7 +20,6 @@ import type { Formation } from "@/lib/types";
 
 export default function Home() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
-  const [matchEvents, setMatchEvents] = useState(initialMatchEvents);
   const [formation, setFormation] = useState<Formation>("4-3-3");
   const { toast } = useToast();
 
@@ -49,15 +47,6 @@ export default function Home() {
       })
     );
     
-    setMatchEvents(prevEvents => [
-        ...prevEvents,
-        {
-            time: "72'",
-            type: "substitution",
-            description: `${draggedPlayer.playerName} IN, ${targetPlayer.playerName} OUT`
-        }
-    ]);
-
     toast({
         title: "Substitution Made",
         description: `${draggedPlayer.playerName} is now on the field.`,
@@ -113,7 +102,6 @@ export default function Home() {
 
           <div className="space-y-8 mt-8 lg:mt-0">
             <SubstitutionSuggestionTool allPlayers={players} />
-            <MatchTimeline events={matchEvents} />
           </div>
         </div>
       </main>
