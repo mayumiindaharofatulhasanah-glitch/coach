@@ -1,13 +1,14 @@
+
 "use client";
 
+import { useState } from "react";
 import type { Player } from "@/lib/types";
 import { PlayerCard } from "./player-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface TeamRosterProps {
   players: Player[];
-  onPlayerClick: (player: Player) => void;
-  selectedPlayerId: number | null;
+  onPlayerDrop: (draggedPlayerId: number, targetPlayerId: number) => void;
 }
 
 const positionGroupOrder = ['FWD', 'MID', 'DEF', 'GK'];
@@ -18,7 +19,8 @@ const positionToGroup: {[key: string]: string} = {
 };
 
 
-export function TeamRoster({ players, onPlayerClick, selectedPlayerId }: TeamRosterProps) {
+export function TeamRoster({ players, onPlayerDrop }: TeamRosterProps) {
+  const [dropTargetId, setDropTargetId] = useState<number | null>(null);
 
   const groupedPlayers = players.reduce((acc, player) => {
     const group = positionToGroup[player.position] || 'MID';
@@ -27,16 +29,33 @@ export function TeamRoster({ players, onPlayerClick, selectedPlayerId }: TeamRos
     return acc;
   }, {} as Record<string, Player[]>);
 
+  const handleDrop = (draggedPlayerId: number, targetPlayerId: number) => {
+    onPlayerDrop(draggedPlayerId, targetPlayerId);
+    setDropTargetId(null);
+  };
+
+  const handleDragOverPlayer = (e: React.DragEvent, playerId: number) => {
+    e.preventDefault();
+    setDropTargetId(playerId);
+  };
+
+  const handleDragLeaveField = (e: React.DragEvent) => {
+    setDropTargetId(null);
+  };
+
   return (
     <Card className="bg-card/50">
       <CardHeader>
         <CardTitle>On The Field</CardTitle>
         <CardDescription>
-          This is your current lineup. Select a player to view details or click a player on the bench to initiate a substitution.
+          Drag a player from the bench to substitute a player on the field.
         </CardDescription>
       </CardHeader>
       <CardContent className="p-4">
-        <div className="bg-green-800/80 p-4 rounded-lg border-2 border-green-400/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around">
+        <div 
+          className="bg-green-800/80 p-4 rounded-lg border-2 border-green-400/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around"
+          onDragLeave={handleDragLeaveField}
+        >
             {/* Field Markings */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-48 md:h-48 border-2 border-green-400/30 rounded-full"></div>
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-green-400/30 rounded-full"></div>
@@ -50,11 +69,15 @@ export function TeamRoster({ players, onPlayerClick, selectedPlayerId }: TeamRos
                     groupedPlayers[group] && (
                         <div key={group} className="flex justify-around items-center gap-2 px-2">
                             {groupedPlayers[group].map(player => (
-                                <div key={player.id} className="w-24 md:w-32 z-10">
+                                <div 
+                                  key={player.id} 
+                                  className="w-24 md:w-32 z-10"
+                                  onDragOver={(e) => handleDragOverPlayer(e, player.id)}
+                                >
                                   <PlayerCard 
                                     player={player}
-                                    onClick={() => onPlayerClick(player)}
-                                    isSelected={selectedPlayerId === player.id}
+                                    onDrop={handleDrop}
+                                    isDropTarget={dropTargetId === player.id}
                                   />
                                 </div>
                             ))}

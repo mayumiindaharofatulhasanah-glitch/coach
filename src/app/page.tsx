@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -13,33 +14,28 @@ import { useToast } from "@/hooks/use-toast";
 export default function Home() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
   const [matchEvents, setMatchEvents] = useState(initialMatchEvents);
-  const [selectedBenchPlayer, setSelectedBenchPlayer] = useState<Player | null>(
-    null
-  );
   const { toast } = useToast();
 
   const onFieldPlayers = players.filter((p) => !p.onBench);
   const benchPlayers = players.filter((p) => p.onBench);
 
-  const handleSelectBenchPlayer = (player: Player) => {
-    setSelectedBenchPlayer((current) => (current?.id === player.id ? null : player));
-  };
+  const handlePlayerDrop = (draggedPlayerId: number, targetPlayerId: number) => {
+    const draggedPlayer = players.find(p => p.id === draggedPlayerId);
+    const targetPlayer = players.find(p => p.id === targetPlayerId);
 
-  const handleSelectFieldPlayer = (fieldPlayer: Player) => {
-    if (!selectedBenchPlayer) {
+    if (!draggedPlayer || !targetPlayer || !draggedPlayer.onBench || targetPlayer.onBench) {
       toast({
-        title: "Select a player from the bench first.",
-        variant: "default",
-      })
+        title: "Invalid Substitution",
+        description: "You can only substitute a bench player for a field player.",
+        variant: "destructive",
+      });
       return;
     }
 
-    if (!selectedBenchPlayer.onBench || fieldPlayer.onBench) return;
-
     setPlayers((currentPlayers) =>
       currentPlayers.map((p) => {
-        if (p.id === fieldPlayer.id) return { ...p, onBench: true };
-        if (p.id === selectedBenchPlayer.id) return { ...p, onBench: false };
+        if (p.id === targetPlayer.id) return { ...p, onBench: true };
+        if (p.id === draggedPlayer.id) return { ...p, onBench: false };
         return p;
       })
     );
@@ -49,18 +45,17 @@ export default function Home() {
         {
             time: "72'",
             type: "substitution",
-            description: `${selectedBenchPlayer.playerName} IN, ${fieldPlayer.playerName} OUT`
+            description: `${draggedPlayer.playerName} IN, ${targetPlayer.playerName} OUT`
         }
     ]);
 
     toast({
         title: "Substitution Made",
-        description: `${selectedBenchPlayer.playerName} is now on the field.`,
+        description: `${draggedPlayer.playerName} is now on the field.`,
         variant: "default",
       })
-
-    setSelectedBenchPlayer(null);
   };
+
 
   return (
     <div className="bg-background min-h-screen">
@@ -75,22 +70,19 @@ export default function Home() {
 
       <main className="container mx-auto p-4 sm:p-6 lg:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8">
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-8">
             <TeamRoster
               players={onFieldPlayers}
-              onPlayerClick={handleSelectFieldPlayer}
-              selectedPlayerId={selectedBenchPlayer?.id ?? null}
+              onPlayerDrop={handlePlayerDrop}
+            />
+            <SubstitutionBench
+                players={benchPlayers}
             />
           </div>
 
           <div className="space-y-8 mt-8 lg:mt-0">
             <SubstitutionSuggestionTool allPlayers={players} />
             <MatchTimeline events={matchEvents} />
-            <SubstitutionBench
-                players={benchPlayers}
-                onPlayerClick={handleSelectBenchPlayer}
-                selectedPlayerId={selectedBenchPlayer?.id ?? null}
-            />
           </div>
         </div>
       </main>
