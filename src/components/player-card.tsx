@@ -104,5 +104,3 @@ function StatItem({ icon: Icon, label, value, maxValue = 100, isDistance = false
         </div>
     );
 }
-
-const ProgressIndicator = Progress.Indicator
