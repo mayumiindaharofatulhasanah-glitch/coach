@@ -31,6 +31,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   const [rotationX, setRotationX] = useState(70);
   const isMobile = useIsMobile();
   const dragStartRef = useRef<{ x: number; y: number; rotX: number; rotY: number } | null>(null);
+  const isDraggingPlayer = useRef(false);
 
   const playersByGroup = players.reduce((acc, player) => {
     const group = positionToGroup[player.position] || 'MID';
@@ -54,7 +55,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   };
   
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!isMobile) return;
+    if (!isMobile || isDraggingPlayer.current) return;
     const touch = e.touches[0];
     dragStartRef.current = {
       x: touch.clientX,
@@ -65,13 +66,13 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   };
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!isMobile || !dragStartRef.current) return;
+    if (!isMobile || !dragStartRef.current || isDraggingPlayer.current) return;
     const touch = e.touches[0];
     const deltaX = touch.clientX - dragStartRef.current.x;
     const deltaY = touch.clientY - dragStartRef.current.y;
 
-    const newRotationY = dragStartRef.current.rotY + deltaX * 0.5;
-    const newRotationX = Math.max(0, Math.min(90, dragStartRef.current.rotX - deltaY * 0.5));
+    const newRotationY = dragStartRef.current.rotY + deltaX * 0.25;
+    const newRotationX = Math.max(0, Math.min(90, dragStartRef.current.rotX - deltaY * 0.25));
     
     setRotationY(newRotationY);
     setRotationX(newRotationX);
@@ -80,6 +81,14 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   const handleTouchEnd = () => {
     if (!isMobile) return;
     dragStartRef.current = null;
+  };
+
+  const handleDragStart = () => {
+    isDraggingPlayer.current = true;
+  };
+
+  const handleDragEnd = () => {
+    isDraggingPlayer.current = false;
   };
 
 
@@ -190,6 +199,8 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
+        onDragStart={handleDragStart}
+        onDragEnd={handleDragEnd}
       >
         <div 
           className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-br p-4 rounded-lg border-2 border-green-500/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around"
