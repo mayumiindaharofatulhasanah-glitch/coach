@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import React from "react";
+import { Badge } from "./ui/badge";
 
 interface PlayerCardProps {
   player: Player;
@@ -29,6 +30,16 @@ export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
     e.preventDefault(); // Necessary to allow dropping
   };
 
+  const getPositionGroup = (position: string) => {
+    if (['GK'].includes(position)) return 'GK';
+    if (['RB', 'LB', 'CB', 'RWB', 'LWB'].includes(position)) return 'DEF';
+    if (['DM', 'CM', 'AM', 'RM', 'LM'].includes(position)) return 'MID';
+    if (['RW', 'LW', 'ST', 'CF'].includes(position)) return 'FWD';
+    return 'FWD';
+  };
+
+  const positionGroup = getPositionGroup(player.position);
+
   return (
     <Card
       ref={cardRef}
@@ -38,21 +49,35 @@ export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
         "bg-card/80 backdrop-blur-sm rounded-xl overflow-hidden transition-all duration-300 ease-out",
         "hover:shadow-lg hover:shadow-primary/10",
         isDropTarget ? "ring-2 ring-accent" : "ring-1 ring-border",
-        "relative"
+        "relative group"
       )}
     >
-      <CardContent className="p-2 text-center">
+      <CardContent className="p-2 text-center relative">
         <Image
           src={player.avatarUrl}
           alt={player.playerName}
           width={48}
           height={48}
-          className="rounded-full border-2 border-primary/50 mx-auto"
+          className="rounded-full border-2 border-primary/50 mx-auto transition-transform duration-300 group-hover:scale-110"
           data-ai-hint="player avatar"
         />
+        <Badge 
+            variant="secondary" 
+            className="absolute top-1 left-1 text-xs px-1 py-0"
+            style={{
+                backgroundColor: positionGroup === 'GK' ? 'hsl(var(--accent))' : positionGroup === 'DEF' ? 'hsl(var(--chart-2))' : positionGroup === 'MID' ? 'hsl(var(--chart-4))' : 'hsl(var(--chart-1))',
+                color: 'hsl(var(--primary-foreground))'
+            }}
+        >
+            {player.position}
+        </Badge>
         <p className="font-bold text-sm mt-2 truncate">{player.playerName}</p>
-        <p className="text-xs text-muted-foreground">{player.position}</p>
-        <Progress value={player.energyLevel} className="h-1 mt-1" />
+        <p className="text-xs text-muted-foreground">#{player.jerseyNumber}</p>
+        <div className="w-full px-2">
+            <Progress value={player.energyLevel} className="h-1 mt-1" indicatorClassName={
+                player.energyLevel > 65 ? "bg-green-500" : player.energyLevel > 35 ? "bg-yellow-500" : "bg-red-500"
+            } />
+        </div>
       </CardContent>
       {isDropTarget && (
          <div className="absolute inset-0 bg-accent/30 rounded-xl flex items-center justify-center pointer-events-none">
