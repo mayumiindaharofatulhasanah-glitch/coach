@@ -53,8 +53,12 @@ export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0, rotati
         isDropTarget ? "ring-2 ring-accent" : "ring-1 ring-border",
         "relative group"
       )}
-      style={{ transform: `rotateY(${-rotationY}deg) rotateX(${-rotationX}deg)` }}
+      style={{
+        transform: `rotateX(${rotationX}deg) rotateY(${-rotationY}deg)`,
+        transformStyle: "preserve-3d",
+      }}
     >
+        <div style={{ transform: `rotateY(0deg) rotateX(-${rotationX}deg)`}}>
       <CardContent className="p-2 text-center relative">
         <Image
           src={player.avatarUrl}
@@ -82,6 +86,7 @@ export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0, rotati
             } />
         </div>
       </CardContent>
+      </div>
       {isDropTarget && (
          <div className="absolute inset-0 bg-accent/30 rounded-xl flex items-center justify-center pointer-events-none">
             <p className="text-accent-foreground font-bold text-xs">SUB</p>
