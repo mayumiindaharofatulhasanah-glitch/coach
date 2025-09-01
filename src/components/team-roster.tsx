@@ -6,10 +6,8 @@ import type { Player } from "@/lib/types";
 import { PlayerCard } from "./player-card";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import type { FormationLayout } from "@/lib/types";
-import { Button } from "./ui/button";
-import { Rows3, View } from "lucide-react";
+import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 
 interface TeamRosterProps {
@@ -28,7 +26,7 @@ const positionToGroup: {[key: string]: string} = {
 
 export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps) {
   const [dropTargetId, setDropTargetId] = useState<number | null>(null);
-  const [is3dView, setIs3dView] = useState(true);
+  const [rotationX, setRotationX] = useState(70);
 
   const playersByGroup = players.reduce((acc, player) => {
     const group = positionToGroup[player.position] || 'MID';
@@ -117,25 +115,24 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
                 Drag players from the bench to substitute.
                 </CardDescription>
             </div>
-            <TooltipProvider>
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" size="icon" onClick={() => setIs3dView(!is3dView)}>
-                            {is3dView ? <Rows3 /> : <View />}
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>{is3dView ? "Switch to 2D View" : "Switch to 3D View"}</p>
-                    </TooltipContent>
-                </Tooltip>
-            </TooltipProvider>
+            <div className="flex items-center gap-4 w-48">
+                <span className="text-sm text-muted-foreground">3D View</span>
+                <Slider 
+                    defaultValue={[rotationX]} 
+                    max={90} 
+                    step={1}
+                    onValueChange={([value]) => setRotationX(value)}
+                />
+            </div>
         </CardHeader>
       <CardContent 
         className={cn(
-            "p-4 transition-transform duration-700 ease-in-out",
-            is3dView ? "transform-gpu rotate-x-[70deg] scale-[0.8]" : "transform-gpu rotate-x-0"
+            "p-4 transition-transform duration-200 ease-in-out"
         )}
-        style={{ transformStyle: "preserve-3d" }}
+        style={{ 
+            transformStyle: "preserve-3d",
+            transform: `rotateX(${rotationX}deg) scale(0.8)`
+        }}
         onDragLeave={handleDragLeaveField}
       >
         <div 
