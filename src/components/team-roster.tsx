@@ -146,7 +146,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         )}
         style={{ 
             transformStyle: "preserve-3d",
-            transform: `rotateX(${rotationX}deg) rotateY(${rotationY}deg) scale(0.8)`
+            transform: `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`
         }}
         onDragLeave={handleDragLeaveField}
       >

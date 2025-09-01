@@ -53,7 +53,7 @@ export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0, rotati
         isDropTarget ? "ring-2 ring-accent" : "ring-1 ring-border",
         "relative group"
       )}
-      style={{ transform: `rotateY(${-rotationY}deg) rotateX(${-rotationX}deg) rotateX(90deg)` }}
+      style={{ transform: `rotateY(${-rotationY}deg) rotateX(${-rotationX}deg)` }}
     >
       <CardContent className="p-2 text-center relative">
         <Image
