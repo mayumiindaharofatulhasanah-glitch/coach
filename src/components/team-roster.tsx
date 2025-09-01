@@ -71,8 +71,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
     const deltaX = touch.clientX - dragStartRef.current.x;
     const deltaY = touch.clientY - dragStartRef.current.y;
 
-    // Use a lower sensitivity factor for more direct control
-    const newRotationY = dragStartRef.current.rotY + deltaX * 0.5; 
+    const newRotationY = dragStartRef.current.rotY + deltaX * 0.5;
     const newRotationX = Math.max(0, Math.min(90, dragStartRef.current.rotX - deltaY * 0.5));
     
     setRotationY(newRotationY);
