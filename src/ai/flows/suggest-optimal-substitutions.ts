@@ -40,6 +40,7 @@ const SuggestOptimalSubstitutionsOutputSchema = z.object({
       reason: z.string().describe('The reasoning behind the suggested substitution.'),
     })
   ).describe('An array of suggested substitutions with reasons.'),
+  tacticalAdvice: z.string().describe('Overall tactical advice to improve the team\'s performance.'),
 });
 
 export type SuggestOptimalSubstitutionsOutput = z.infer<typeof SuggestOptimalSubstitutionsOutputSchema>;
@@ -54,7 +55,7 @@ const prompt = ai.definePrompt({
   name: 'suggestOptimalSubstitutionsPrompt',
   input: {schema: SuggestOptimalSubstitutionsInputSchema},
   output: {schema: SuggestOptimalSubstitutionsOutputSchema},
-  prompt: `You are an expert football (soccer) coach, and your job is to analyze the current team and match situation and suggest optimal substitutions.
+  prompt: `You are an expert football (soccer) coach, and your job is to analyze the current team and match situation and suggest optimal substitutions and provide tactical advice.
 
   Consider the following player statistics:
   {{#each playerStats}}
@@ -66,6 +67,8 @@ const prompt = ai.definePrompt({
   Based on this information, suggest the best substitutions to improve the team's performance.
   Explain the reasoning behind each substitution. Only sub players that are on the bench.
   Ensure that the suggested player that comes in is on the bench and that the player being subbed out is on the field.
+
+  Also provide overall tactical advice to help win the match.
   Return the data as a JSON object.
   `,
 });

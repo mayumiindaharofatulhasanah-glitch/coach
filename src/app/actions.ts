@@ -1,11 +1,12 @@
 "use server";
 
-import { suggestOptimalSubstitutions, type SuggestOptimalSubstitutionsInput } from '@/ai/flows/suggest-optimal-substitutions';
+import { suggestOptimalSubstitutions, type SuggestOptimalSubstitutionsOutput } from '@/ai/flows/suggest-optimal-substitutions';
+import type { SuggestOptimalSubstitutionsInput } from '@/ai/flows/suggest-optimal-substitutions';
 
 export async function getSubstitutionSuggestions(input: SuggestOptimalSubstitutionsInput) {
   try {
-    const result = await suggestOptimalSubstitutions(input);
-    if (!result || !result.substitutionSuggestions) {
+    const result: SuggestOptimalSubstitutionsOutput = await suggestOptimalSubstitutions(input);
+    if (!result || (!result.substitutionSuggestions && !result.tacticalAdvice)) {
         return { success: false, error: 'AI did not return any suggestions.' };
     }
     return { success: true, data: result };

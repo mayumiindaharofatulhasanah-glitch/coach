@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { getSubstitutionSuggestions } from "@/app/actions";
 import { Loader2, Wand2 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import type { Player, SubstitutionSuggestion } from "@/lib/types";
+import type { Player, AITeamAdvice } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import {
   Dialog,
@@ -22,6 +22,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { Separator } from "./ui/separator";
 
 interface SubstitutionSuggestionToolProps {
   allPlayers: Player[];
@@ -32,14 +33,14 @@ export function SubstitutionSuggestionTool({
 }: SubstitutionSuggestionToolProps) {
   const [matchSituation, setMatchSituation] = useState("We are drawing 1-1 with 20 minutes to go. The opponent is pressing high and we are struggling to maintain possession in midfield.");
   const [isLoading, setIsLoading] = useState(false);
-  const [suggestions, setSuggestions] = useState<SubstitutionSuggestion[]>([]);
+  const [advice, setAdvice] = useState<AITeamAdvice | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    setSuggestions([]);
+    setAdvice(null);
 
     const playerStats = allPlayers.map(
       ({
@@ -68,7 +69,7 @@ export function SubstitutionSuggestionTool({
     setIsLoading(false);
 
     if (response.success && response.data) {
-      setSuggestions(response.data.substitutionSuggestions);
+      setAdvice(response.data);
       setIsDialogOpen(true);
     } else {
       toast({
@@ -84,7 +85,7 @@ export function SubstitutionSuggestionTool({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Wand2 className="text-primary" />
-          AI Substitution Suggestions
+          AI Coach
         </CardTitle>
         <CardDescription>
           Describe the match situation to get tactical advice from your AI
@@ -107,7 +108,7 @@ export function SubstitutionSuggestionTool({
                 Analyzing...
               </>
             ) : (
-              "Get Suggestions"
+              "Get Tactical Advice"
             )}
           </Button>
         </form>
@@ -116,23 +117,39 @@ export function SubstitutionSuggestionTool({
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="sm:max-w-[425px] md:max-w-lg lg:max-w-xl">
           <DialogHeader>
-            <DialogTitle>AI Substitution Suggestions</DialogTitle>
+            <DialogTitle>AI Tactical Advice</DialogTitle>
             <DialogDescription>
               Based on the current match situation and player stats.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4 max-h-[60vh] overflow-y-auto">
-            {suggestions.length > 0 ? (
-                suggestions.map((suggestion, index) => (
-                    <Alert key={index} className="bg-muted/50">
-                        <AlertTitle className="font-bold">
-                            OUT: {suggestion.playerOut} | IN: {suggestion.playerIn}
-                        </AlertTitle>
-                        <AlertDescription>{suggestion.reason}</AlertDescription>
-                    </Alert>
-                ))
-            ) : (
-                <p>No substitutions recommended at this time.</p>
+            {advice?.tacticalAdvice && (
+                <Alert>
+                    <Wand2 className="h-4 w-4" />
+                    <AlertTitle className="font-bold">Tactical Direction</AlertTitle>
+                    <AlertDescription>{advice.tacticalAdvice}</AlertDescription>
+                </Alert>
+            )}
+            
+            {advice?.substitutionSuggestions && advice.substitutionSuggestions.length > 0 && (
+                <>
+                    <Separator />
+                    <h4 className="text-sm font-medium">Substitution Suggestions</h4>
+                    <div className="space-y-2">
+                        {advice.substitutionSuggestions.map((suggestion, index) => (
+                            <Alert key={index} className="bg-muted/50">
+                                <AlertTitle className="font-bold">
+                                    OUT: {suggestion.playerOut} | IN: {suggestion.playerIn}
+                                </AlertTitle>
+                                <AlertDescription>{suggestion.reason}</AlertDescription>
+                            </Alert>
+                        ))}
+                    </div>
+                </>
+            )}
+
+            {!advice?.tacticalAdvice && (!advice?.substitutionSuggestions || advice.substitutionSuggestions.length === 0) && (
+                 <p>No specific advice at this time.</p>
             )}
           </div>
         </DialogContent>

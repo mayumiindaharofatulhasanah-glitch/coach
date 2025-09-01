@@ -17,6 +17,12 @@ export type SubstitutionSuggestion = {
   reason: string;
 };
 
+export type AITeamAdvice = {
+  substitutionSuggestions: SubstitutionSuggestion[];
+  tacticalAdvice: string;
+};
+
+
 export type Formation = "4-3-3" | "4-4-2" | "3-5-2";
 
 export interface FormationLayout {
