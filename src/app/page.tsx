@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { Player } from "@/lib/types";
 import { initialPlayers, formations } from "@/lib/data";
 import { TeamRoster } from "@/components/team-roster";
@@ -17,11 +17,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import type { Formation } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Home() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
   const [formation, setFormation] = useState<Formation>("4-3-3");
+  const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const onFieldPlayers = players.filter((p) => !p.onBench);
   const benchPlayers = players.filter((p) => p.onBench);
@@ -90,18 +96,26 @@ export default function Home() {
                 </SelectContent>
               </Select>
             </div>
-            <TeamRoster
-              players={onFieldPlayers}
-              onPlayerDrop={handlePlayerDrop}
-              formation={formations[formation]}
-            />
+            {isClient ? (
+              <TeamRoster
+                players={onFieldPlayers}
+                onPlayerDrop={handlePlayerDrop}
+                formation={formations[formation]}
+              />
+            ) : (
+              <Skeleton className="aspect-video w-full" />
+            )}
             <SubstitutionBench
                 players={benchPlayers}
             />
           </div>
 
           <div className="space-y-8 mt-8 lg:mt-0">
-            <SubstitutionSuggestionTool allPlayers={players} />
+             {isClient ? (
+              <SubstitutionSuggestionTool allPlayers={players} />
+            ) : (
+              <Skeleton className="h-64 w-full" />
+            )}
           </div>
         </div>
       </main>
