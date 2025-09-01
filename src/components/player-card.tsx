@@ -13,11 +13,9 @@ interface PlayerCardProps {
   player: Player;
   onDrop?: (draggedPlayerId: number, targetPlayerId: number) => void;
   isDropTarget?: boolean;
-  rotationY?: number;
-  rotationX?: number;
 }
 
-export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0, rotationX = 0 }: PlayerCardProps) {
+export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
   const cardRef = React.useRef<HTMLDivElement>(null);
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -54,11 +52,9 @@ export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0, rotati
         "relative group"
       )}
       style={{
-        transform: `rotateX(${rotationX}deg) rotateY(${-rotationY}deg)`,
         transformStyle: "preserve-3d",
       }}
     >
-        <div style={{ transform: `rotateY(0deg) rotateX(-${rotationX}deg)`}}>
       <CardContent className="p-2 text-center relative">
         <Image
           src={player.avatarUrl}
@@ -86,7 +82,6 @@ export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0, rotati
             } />
         </div>
       </CardContent>
-      </div>
       {isDropTarget && (
          <div className="absolute inset-0 bg-accent/30 rounded-xl flex items-center justify-center pointer-events-none">
             <p className="text-accent-foreground font-bold text-xs">SUB</p>

@@ -142,14 +142,12 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
               onDragEnd={handleDragEndPlayer}
               onTouchStart={handleDragStartPlayer}
               onTouchEnd={handleDragEndPlayer}
-              style={{transform: `rotateX(${-rotationX}deg)`}}
+              style={{transform: `rotateX(-90deg)`}}
             >
               <PlayerCard 
                 player={player}
                 onDrop={handleDrop}
                 isDropTarget={dropTargetId === player.id}
-                rotationY={rotationY}
-                rotationX={rotationX}
               />
             </div>
           ))}
