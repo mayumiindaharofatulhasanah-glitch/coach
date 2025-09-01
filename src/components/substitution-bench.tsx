@@ -3,7 +3,7 @@
 import type { Player } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
-import { Card } from "./ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "./ui/card";
 
 interface SubstitutionBenchProps {
   players: Player[];
@@ -17,8 +17,12 @@ export function SubstitutionBench({
   selectedPlayerId,
 }: SubstitutionBenchProps) {
   return (
-    <div className="container mx-auto p-4">
-      <div className="flex items-center gap-4 overflow-x-auto pb-4">
+    <Card>
+      <CardHeader>
+        <CardTitle>Bench</CardTitle>
+        <CardDescription>Select a player to sub in.</CardDescription>
+      </CardHeader>
+      <div className="p-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-2">
         {players.map((player) => (
           <div
             key={player.id}
@@ -27,7 +31,7 @@ export function SubstitutionBench({
           >
             <Card
               className={cn(
-                "w-32 h-36 p-2 flex flex-col items-center justify-center text-center transition-all duration-200 cursor-pointer hover:bg-accent/20",
+                "p-2 flex flex-col items-center justify-center text-center transition-all duration-200 cursor-pointer hover:bg-accent/20 h-full",
                 selectedPlayerId === player.id
                   ? "ring-2 ring-accent scale-105 bg-accent/10"
                   : "ring-1 ring-border"
@@ -36,8 +40,8 @@ export function SubstitutionBench({
               <Image
                 src={player.avatarUrl}
                 alt={player.playerName}
-                width={64}
-                height={64}
+                width={48}
+                height={48}
                 className="rounded-full border-2 border-primary/50"
                 data-ai-hint="player avatar"
               />
@@ -47,6 +51,6 @@ export function SubstitutionBench({
           </div>
         ))}
       </div>
-    </div>
+    </Card>
   );
 }

@@ -2,6 +2,7 @@
 
 import type { Player } from "@/lib/types";
 import { PlayerCard } from "./player-card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface TeamRosterProps {
   players: Player[];
@@ -9,20 +10,7 @@ interface TeamRosterProps {
   selectedPlayerId: number | null;
 }
 
-// Simplified formation layout
-const formation: { [key: string]: string } = {
-  GK: "col-start-3 col-span-2",
-  CB: "col-start-2 col-span-4",
-  RB: "col-start-5 col-span-2",
-  LB: "col-start-1 col-span-2",
-  DM: "col-start-2 col-span-4",
-  CM: "col-start-2 col-span-4",
-  RW: "col-start-5 col-span-2",
-  LW: "col-start-1 col-span-2",
-  ST: "col-start-3 col-span-2",
-};
-
-const positionGroupOrder = ['GK', 'DEF', 'MID', 'FWD'];
+const positionGroupOrder = ['FWD', 'MID', 'DEF', 'GK'];
 const positionToGroup: {[key: string]: string} = {
   'GK': 'GK', 'RB': 'DEF', 'LB': 'DEF', 'CB': 'DEF',
   'DM': 'MID', 'CM': 'MID', 'AM': 'MID',
@@ -48,14 +36,21 @@ export function TeamRoster({ players, onPlayerClick, selectedPlayerId }: TeamRos
         </CardDescription>
       </CardHeader>
       <CardContent className="p-4">
-        <div className="bg-[url('https://www.transparenttextures.com/patterns/clean-gray-paper.png')] bg-blend-multiply bg-center bg-cover bg-green-900/50 p-4 rounded-lg border-2 border-green-400/20 relative">
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/60"></div>
-            <div className="relative space-y-6">
+        <div className="bg-green-800/80 p-4 rounded-lg border-2 border-green-400/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around">
+            {/* Field Markings */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-48 md:h-48 border-2 border-green-400/30 rounded-full"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-green-400/30 rounded-full"></div>
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 h-full w-px bg-green-400/30"></div>
+            <div className="absolute top-0 left-0 right-0 h-1/2 border-b-2 border-green-400/30"></div>
+            <div className="absolute top-0 left-[20%] right-[20%] h-[15%] border-x-2 border-b-2 border-green-400/30 rounded-b-lg"></div>
+            <div className="absolute bottom-0 left-[20%] right-[20%] h-[15%] border-x-2 border-t-2 border-green-400/30 rounded-t-lg"></div>
+            
+            <div className="relative space-y-6 flex-1 flex flex-col justify-around">
                 {positionGroupOrder.map(group => (
                     groupedPlayers[group] && (
-                        <div key={group} className="flex justify-around items-center gap-4">
+                        <div key={group} className="flex justify-around items-center gap-2 px-2">
                             {groupedPlayers[group].map(player => (
-                                <div key={player.id} className="w-full md:w-1/3 lg:w-1/4">
+                                <div key={player.id} className="w-24 md:w-32 z-10">
                                   <PlayerCard 
                                     player={player}
                                     onClick={() => onPlayerClick(player)}
@@ -72,5 +67,3 @@ export function TeamRoster({ players, onPlayerClick, selectedPlayerId }: TeamRos
     </Card>
   );
 }
-
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

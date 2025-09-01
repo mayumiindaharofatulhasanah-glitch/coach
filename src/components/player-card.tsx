@@ -47,60 +47,19 @@ export function PlayerCard({ player, onClick, isSelected }: PlayerCardProps) {
         onClick ? "cursor-pointer" : ""
       )}
     >
-      <CardHeader className="flex flex-row items-center gap-4 p-4">
+      <CardContent className="p-2 text-center">
         <Image
           src={player.avatarUrl}
           alt={player.playerName}
-          width={64}
-          height={64}
-          className="rounded-full border-2 border-primary/50"
+          width={48}
+          height={48}
+          className="rounded-full border-2 border-primary/50 mx-auto"
           data-ai-hint="player avatar"
         />
-        <div className="flex-1">
-          <CardTitle className="text-lg font-bold leading-tight">
-            {player.playerName}
-          </CardTitle>
-          <p className="text-sm text-muted-foreground">
-            <span className="font-semibold text-primary">#{player.jerseyNumber}</span> | {player.position}
-          </p>
-        </div>
-      </CardHeader>
-      <CardContent className="p-4 pt-0 space-y-3">
-        <div className="text-xs space-y-2">
-            <StatItem icon={BatteryMedium} label="Energy" value={player.energyLevel} />
-            <StatItem icon={TrendingUp} label="Pass %" value={player.passCompletionRate} />
-            <StatItem icon={Shield} label="Tackles" value={player.tackles} maxValue={10} />
-            <StatItem icon={Footprints} label="Distance" value={player.distanceCovered} maxValue={14000} isDistance />
-        </div>
+        <p className="font-bold text-sm mt-2 truncate">{player.playerName}</p>
+        <p className="text-xs text-muted-foreground">{player.position}</p>
+        <Progress value={player.energyLevel} className="h-1 mt-1" />
       </CardContent>
     </Card>
   );
-}
-
-function StatItem({ icon: Icon, label, value, maxValue = 100, isDistance = false }: {
-    icon: React.ElementType,
-    label: string,
-    value: number,
-    maxValue?: number,
-    isDistance?: boolean
-}) {
-    const displayValue = isDistance ? `${(value / 1000).toFixed(1)}km` : value;
-    const progressValue = (value / maxValue) * 100;
-    
-    let progressColor = "bg-primary";
-    if (label === "Energy") {
-        if (progressValue < 30) progressColor = "bg-destructive";
-        else if (progressValue < 60) progressColor = "bg-yellow-500";
-    }
-
-    return (
-        <div className="flex items-center gap-2">
-          <Icon className="h-4 w-4 text-muted-foreground" />
-          <span className="w-16 shrink-0 text-muted-foreground">{label}</span>
-          <div className="flex-1">
-            <Progress value={progressValue} className="h-2" indicatorClassName={progressColor} />
-          </div>
-          <span className="w-12 text-right font-mono text-foreground">{displayValue}</span>
-        </div>
-    );
 }

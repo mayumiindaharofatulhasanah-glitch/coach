@@ -79,24 +79,21 @@ export default function Home() {
             <TeamRoster
               players={onFieldPlayers}
               onPlayerClick={handleSelectFieldPlayer}
-              selectedPlayerId={null}
+              selectedPlayerId={selectedBenchPlayer?.id ?? null}
             />
           </div>
 
           <div className="space-y-8 mt-8 lg:mt-0">
             <SubstitutionSuggestionTool allPlayers={players} />
             <MatchTimeline events={matchEvents} />
+            <SubstitutionBench
+                players={benchPlayers}
+                onPlayerClick={handleSelectBenchPlayer}
+                selectedPlayerId={selectedBenchPlayer?.id ?? null}
+            />
           </div>
         </div>
       </main>
-
-      <footer className="sticky bottom-0 z-40 w-full border-t bg-background/95 backdrop-blur">
-        <SubstitutionBench
-          players={benchPlayers}
-          onPlayerClick={handleSelectBenchPlayer}
-          selectedPlayerId={selectedBenchPlayer?.id ?? null}
-        />
-      </footer>
     </div>
   );
 }
