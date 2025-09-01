@@ -109,7 +109,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   };
 
   return (
-    <Card className="bg-card/50 overflow-hidden" style={{ perspective: "1000px" }}>
+    <Card className="bg-card/50 overflow-hidden" style={{ perspective: "2000px" }}>
         <CardHeader className="flex flex-row items-center justify-between">
             <div>
                 <CardTitle>On The Field</CardTitle>
@@ -133,7 +133,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
       <CardContent 
         className={cn(
             "p-4 transition-transform duration-700 ease-in-out",
-            is3dView ? "transform-gpu rotate-x-[65deg] scale-[0.8]" : "transform-gpu rotate-x-0"
+            is3dView ? "transform-gpu rotate-x-[70deg] scale-[0.8]" : "transform-gpu rotate-x-0"
         )}
         style={{ transformStyle: "preserve-3d" }}
         onDragLeave={handleDragLeaveField}
