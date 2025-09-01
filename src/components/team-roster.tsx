@@ -4,11 +4,13 @@
 import { useState } from "react";
 import type { Player } from "@/lib/types";
 import { PlayerCard } from "./player-card";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import type { FormationLayout } from "@/lib/types";
 import { Button } from "./ui/button";
 import { Rows3, View } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
 
 interface TeamRosterProps {
   players: Player[];
@@ -107,7 +109,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   };
 
   return (
-    <Card className="bg-card/50 overflow-hidden">
+    <Card className="bg-card/50 overflow-hidden" style={{ perspective: "1000px" }}>
         <CardHeader className="flex flex-row items-center justify-between">
             <div>
                 <CardTitle>On The Field</CardTitle>
@@ -128,23 +130,25 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
                 </Tooltip>
             </TooltipProvider>
         </CardHeader>
-      <CardContent className="p-4" style={{ perspective: "1000px" }}>
-        <div 
-          className={cn(
-            "bg-green-800/80 p-4 rounded-lg border-2 border-green-400/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around transition-transform duration-500 ease-in-out",
+      <CardContent 
+        className={cn(
+            "p-4 transition-transform duration-500 ease-in-out",
             is3dView ? "transform-gpu rotate-x-[60deg]" : "transform-gpu rotate-x-0"
-            )}
-          onDragLeave={handleDragLeaveField}
-          style={{ transformStyle: "preserve-3d" }}
+        )}
+        style={{ transformStyle: "preserve-3d" }}
+        onDragLeave={handleDragLeaveField}
+      >
+        <div 
+          className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-br p-4 rounded-lg border-2 border-green-500/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around"
         >
             {/* Field Markings */}
             <div className="absolute inset-0">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-48 md:h-48 border-2 border-green-400/30 rounded-full"></div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-green-400/30 rounded-full"></div>
-              <div className="absolute top-1/2 left-0 right-0 h-px bg-green-400/30"></div>
-              <div className="absolute top-[18%] left-[15%] right-[15%] h-[15%] border-x-2 border-b-2 border-green-400/30 rounded-b-lg"></div>
-              <div className="absolute bottom-[18%] left-[15%] right-[15%] h-[15%] border-x-2 border-t-2 border-green-400/30 rounded-t-lg"></div>
-              <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-green-400/30"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-48 md:h-48 border-2 border-green-400/40 rounded-full"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-green-400/50 rounded-full"></div>
+              <div className="absolute top-1/2 left-0 right-0 h-px bg-green-400/40"></div>
+              <div className="absolute top-[18%] left-[15%] right-[15%] h-[15%] border-x-2 border-b-2 border-green-400/40 rounded-b-lg"></div>
+              <div className="absolute bottom-[18%] left-[15%] right-[15%] h-[15%] border-x-2 border-t-2 border-green-400/40 rounded-t-lg"></div>
+              <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-green-400/40"></div>
             </div>
             
             <div className="relative space-y-2 md:space-y-6 flex-1 flex flex-col justify-around items-center">
@@ -155,12 +159,3 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
     </Card>
   );
 }
-
-
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipProvider,
-    TooltipTrigger,
-  } from "@/components/ui/tooltip"
-
