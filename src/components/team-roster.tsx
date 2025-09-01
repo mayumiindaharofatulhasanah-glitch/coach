@@ -55,7 +55,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   };
   
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!isMobile || isDraggingPlayer.current) return;
+    if (isDraggingPlayer.current) return;
     const touch = e.touches[0];
     dragStartRef.current = {
       x: touch.clientX,
@@ -66,28 +66,31 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   };
 
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (!isMobile || !dragStartRef.current || isDraggingPlayer.current) return;
+    if (!dragStartRef.current || isDraggingPlayer.current) return;
     const touch = e.touches[0];
     const deltaX = touch.clientX - dragStartRef.current.x;
     const deltaY = touch.clientY - dragStartRef.current.y;
 
-    const newRotationY = dragStartRef.current.rotY + deltaX * 0.25;
-    const newRotationX = Math.max(0, Math.min(90, dragStartRef.current.rotX - deltaY * 0.25));
+    // Use a lower sensitivity factor for more direct control
+    const newRotationY = dragStartRef.current.rotY + deltaX * 0.5; 
+    const newRotationX = Math.max(0, Math.min(90, dragStartRef.current.rotX - deltaY * 0.5));
     
     setRotationY(newRotationY);
     setRotationX(newRotationX);
   };
 
   const handleTouchEnd = () => {
-    if (!isMobile) return;
     dragStartRef.current = null;
   };
-
-  const handleDragStart = () => {
+  
+  const handleDragStartPlayer = () => {
     isDraggingPlayer.current = true;
+    if (dragStartRef.current) {
+        dragStartRef.current = null; // Cancel rotation if drag starts
+    }
   };
 
-  const handleDragEnd = () => {
+  const handleDragEndPlayer = () => {
     isDraggingPlayer.current = false;
   };
 
@@ -136,6 +139,10 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
               key={player.id} 
               className="w-24 md:w-32 z-10 transition-transform duration-300 hover:scale-105"
               onDragOver={(e) => handleDragOverPlayer(e, player.id)}
+              onDragStart={handleDragStartPlayer}
+              onDragEnd={handleDragEndPlayer}
+              onTouchStart={handleDragStartPlayer}
+              onTouchEnd={handleDragEndPlayer}
             >
               <PlayerCard 
                 player={player}
@@ -159,7 +166,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
                 <CardDescription>
                 Drag players to sub.
                 {!isMobile && " Use sliders to rotate."}
-                {isMobile && " Swipe to rotate."}
+                {isMobile && " Drag field to rotate."}
                 </CardDescription>
             </div>
             {!isMobile && (
@@ -188,8 +195,8 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         </CardHeader>
       <CardContent 
         className={cn(
-            "p-4 transition-transform duration-200 ease-in-out touch-none",
-            isMobile ? "cursor-grab active:cursor-grabbing" : ""
+            "p-4 transition-transform duration-200 ease-in-out",
+            isMobile ? "touch-none cursor-grab active:cursor-grabbing" : ""
         )}
         style={{ 
             transformStyle: "preserve-3d",
@@ -199,8 +206,6 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
       >
         <div 
           className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-br p-4 rounded-lg border-2 border-green-500/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around"
