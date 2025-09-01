@@ -14,9 +14,10 @@ interface PlayerCardProps {
   onDrop?: (draggedPlayerId: number, targetPlayerId: number) => void;
   isDropTarget?: boolean;
   rotationY?: number;
+  rotationX?: number;
 }
 
-export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0 }: PlayerCardProps) {
+export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0, rotationX = 0 }: PlayerCardProps) {
   const cardRef = React.useRef<HTMLDivElement>(null);
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
@@ -52,7 +53,7 @@ export function PlayerCard({ player, onDrop, isDropTarget, rotationY = 0 }: Play
         isDropTarget ? "ring-2 ring-accent" : "ring-1 ring-border",
         "relative group"
       )}
-      style={{ transform: `rotateY(${-rotationY}deg)` }}
+      style={{ transform: `rotateY(${-rotationY}deg) rotateX(${-rotationX}deg)` }}
     >
       <CardContent className="p-2 text-center relative">
         <Image
