@@ -3,17 +3,26 @@
 
 import { useState } from "react";
 import type { Player } from "@/lib/types";
-import { initialPlayers, matchEvents as initialMatchEvents } from "@/lib/data";
+import { initialPlayers, matchEvents as initialMatchEvents, formations } from "@/lib/data";
 import { TeamRoster } from "@/components/team-roster";
 import { SubstitutionBench } from "@/components/substitution-bench";
 import { MatchTimeline } from "@/components/match-timeline";
 import { SubstitutionSuggestionTool } from "@/components/substitution-suggestion-tool";
-import { Dna } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import type { Formation } from "@/lib/types";
 
 export default function Home() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
   const [matchEvents, setMatchEvents] = useState(initialMatchEvents);
+  const [formation, setFormation] = useState<Formation>("4-3-3");
   const { toast } = useToast();
 
   const onFieldPlayers = players.filter((p) => !p.onBench);
@@ -56,12 +65,20 @@ export default function Home() {
       })
   };
 
+  const handleFormationChange = (newFormation: Formation) => {
+    setFormation(newFormation);
+    toast({
+      title: "Formation Changed",
+      description: `Switched to ${newFormation} formation.`,
+    });
+  };
+
 
   return (
     <div className="bg-background min-h-screen">
       <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex h-16 items-center space-x-4 px-4 sm:px-6 lg:px-8">
-          <Dna className="h-8 w-8 text-primary" />
+          <ShieldCheck className="h-8 w-8 text-primary" />
           <h1 className="text-2xl font-bold tracking-tighter text-foreground">
             Field Commander
           </h1>
@@ -71,9 +88,23 @@ export default function Home() {
       <main className="container mx-auto p-4 sm:p-6 lg:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8">
           <div className="lg:col-span-2 space-y-8">
+            <div className="flex justify-end items-center gap-4">
+              <label htmlFor="formation-select" className="text-sm font-medium">Formation</label>
+              <Select onValueChange={(value) => handleFormationChange(value as Formation)} defaultValue={formation}>
+                <SelectTrigger id="formation-select" className="w-[120px]">
+                  <SelectValue placeholder="Select..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {Object.keys(formations).map(f => (
+                    <SelectItem key={f} value={f}>{f}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <TeamRoster
               players={onFieldPlayers}
               onPlayerDrop={handlePlayerDrop}
+              formation={formations[formation]}
             />
             <SubstitutionBench
                 players={benchPlayers}

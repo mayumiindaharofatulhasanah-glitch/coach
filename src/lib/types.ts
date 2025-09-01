@@ -25,3 +25,18 @@ export type SubstitutionSuggestion = {
   playerIn: string;
   reason: string;
 };
+
+export type Formation = "4-3-3" | "4-4-2" | "3-5-2";
+
+export interface FormationLayout {
+  GK: number;
+  DEF: number;
+  MID: number;
+  FWD: number;
+}
+
+export interface Formations {
+  "4-3-3": FormationLayout;
+  "4-4-2": FormationLayout;
+  "3-5-2": FormationLayout;
+}

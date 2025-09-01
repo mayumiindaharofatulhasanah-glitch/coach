@@ -1,4 +1,4 @@
-import type { Player, MatchEvent } from './types';
+import type { Player, MatchEvent, Formations } from './types';
 
 export const initialPlayers: Player[] = [
   // On Field Players
@@ -28,3 +28,9 @@ export const matchEvents: MatchEvent[] = [
     { time: "32'", type: 'yellow-card', description: 'A. Mac Allister receives a yellow card.' },
     { time: "58'", type: 'goal', description: 'Opponent scores an equalizer.' },
 ];
+
+export const formations: Formations = {
+  "4-3-3": { FWD: 3, MID: 3, DEF: 4, GK: 1 },
+  "4-4-2": { FWD: 2, MID: 4, DEF: 4, GK: 1 },
+  "3-5-2": { FWD: 2, MID: 5, DEF: 3, GK: 1 },
+};
