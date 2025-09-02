@@ -4,7 +4,7 @@
 import type { Player } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import React from "react";
-import { Progress } from "@/components/ui/progress";
+import Image from "next/image";
 
 interface PlayerCardProps {
   player: Player;
@@ -13,7 +13,6 @@ interface PlayerCardProps {
 }
 
 export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
-
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     const draggedPlayerId = parseInt(e.dataTransfer.getData("playerId"), 10);
@@ -23,7 +22,7 @@ export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault(); 
+    e.preventDefault();
   };
 
   const getPositionGroup = (position: string) => {
@@ -35,8 +34,8 @@ export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
   };
 
   const positionGroup = getPositionGroup(player.position);
-  
-  const positionColor: {[key:string]: string} = {
+
+  const positionColor: { [key: string]: string } = {
     'GK': 'hsl(var(--accent))',
     'DEF': 'hsl(var(--chart-2))',
     'MID': 'hsl(var(--chart-4))',
@@ -52,35 +51,32 @@ export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
         isDropTarget && "scale-110"
       )}
     >
-        <div className={cn(
-            "relative w-16 h-16 rounded-full flex items-center justify-center transition-all",
-            "bg-card/80 backdrop-blur-sm ring-2",
-            isDropTarget ? "ring-accent" : "ring-border"
-        )}>
-            <div 
-                className="absolute inset-0.5 rounded-full"
-                style={{
-                    backgroundColor: positionColor[positionGroup] || 'hsl(var(--muted))',
-                    opacity: 0.5
-                }}
-            />
-             <div className="absolute w-full h-full rounded-full">
-                <Progress value={player.energyLevel} className="h-full w-full rounded-full bg-transparent" 
-                    style={{clipPath: 'circle(50% at 50% 50%)'}}
-                    indicatorClassName={cn("opacity-30", 
-                    player.energyLevel > 65 ? "bg-green-500" : player.energyLevel > 35 ? "bg-yellow-500" : "bg-red-500"
-                )} />
-             </div>
-            <span className="relative font-bold text-lg z-10 text-primary-foreground">
-                {player.position}
-            </span>
-            {isDropTarget && (
-                <div className="absolute inset-0 bg-accent/50 rounded-full flex items-center justify-center pointer-events-none">
-                    <p className="text-accent-foreground font-bold text-xs">SUB</p>
-                </div>
-            )}
-        </div>
-      <p className="font-semibold text-xs mt-2 truncate w-full bg-background/50 backdrop-blur-sm px-1 py-0.5 rounded">{player.playerName}</p>
+      <div
+        className={cn(
+          "relative w-16 h-16 rounded-full flex items-center justify-center transition-all overflow-hidden",
+          "bg-card/80 backdrop-blur-sm ring-2",
+          isDropTarget ? "ring-primary" : "ring-border",
+          "shadow-lg"
+        )}
+        style={{ borderColor: positionColor[positionGroup] }}
+      >
+        <Image
+          src={player.avatarUrl}
+          alt={player.playerName}
+          width={64}
+          height={64}
+          className="w-full h-full object-cover"
+        />
+
+        {isDropTarget && (
+          <div className="absolute inset-0 bg-primary/70 flex items-center justify-center pointer-events-none">
+            <p className="text-primary-foreground font-bold text-xs">SUB</p>
+          </div>
+        )}
+      </div>
+      <p className="font-semibold text-xs mt-2 truncate w-full bg-background/50 backdrop-blur-sm px-1 py-0.5 rounded">
+        {player.playerName}
+      </p>
     </div>
   );
 }
