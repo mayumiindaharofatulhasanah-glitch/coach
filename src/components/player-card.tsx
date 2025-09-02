@@ -28,12 +28,12 @@ export function PlayerCard({ player, onDrop }: PlayerCardProps) {
     <div
       onDrop={handleDrop}
       onDragOver={handleDragOver}
-      className="relative flex flex-col items-center justify-center text-center transition-all duration-300 ease-out w-20"
+      className="relative flex flex-col items-center justify-center text-center transition-all duration-300 ease-out w-full"
       style={{ transform: 'rotateX(-25deg)'}}
     >
       <div
         className={cn(
-          "relative w-16 h-20 rounded-lg flex items-center justify-center transition-all overflow-hidden",
+          "relative w-12 h-16 sm:w-16 sm:h-20 rounded-md sm:rounded-lg flex items-center justify-center transition-all overflow-hidden",
           "bg-card/80 backdrop-blur-sm ring-1 ring-border",
           "shadow-lg"
         )}
@@ -46,9 +46,11 @@ export function PlayerCard({ player, onDrop }: PlayerCardProps) {
           className="w-full h-full object-cover"
         />
       </div>
-      <p className="font-semibold text-xs mt-1 truncate w-full bg-background/50 backdrop-blur-sm px-1 py-0.5 rounded">
+      <p className="font-semibold text-[10px] sm:text-xs mt-1 truncate w-full bg-background/50 backdrop-blur-sm px-1 py-0.5 rounded">
         {player.playerName}
       </p>
     </div>
   );
 }
+
+    

@@ -66,11 +66,11 @@ const TeamRoster = React.forwardRef<HTMLDivElement, TeamRosterProps>(
       if (groupPlayers.length === 0) return null;
 
       return (
-        <div key={group} className="flex justify-around items-center gap-2 py-2 h-1/5 w-full">
+        <div key={group} className="flex justify-around items-center gap-1 sm:gap-2 py-1 sm:py-2 h-1/5 w-full">
           {groupPlayers.map(player => (
             <div 
               key={player.id} 
-              className="w-16 h-full flex items-center justify-center"
+              className="w-14 sm:w-16 h-full flex items-center justify-center"
             >
               <PlayerCard 
                 player={player}
@@ -86,11 +86,11 @@ const TeamRoster = React.forwardRef<HTMLDivElement, TeamRosterProps>(
   return (
     <Card className="bg-card/50 overflow-hidden" ref={ref}>
       <CardContent 
-        className="p-2 sm:p-4"
+        className="p-1 sm:p-4"
         style={{ perspective: '1000px' }}
       >
         <div 
-          className="p-2 sm:p-4 rounded-lg border-2 border-white/10 relative aspect-[1/1.5] md:aspect-[1.5/1] flex flex-col justify-around"
+          className="p-1 sm:p-4 rounded-lg border-2 border-white/10 relative aspect-[1.4/1] md:aspect-[1.5/1] flex flex-col justify-around"
           style={{ 
             background: 'radial-gradient(ellipse at top, #4a7d4a, #3a5d3b)',
             transform: 'rotateX(25deg)',
@@ -109,7 +109,7 @@ const TeamRoster = React.forwardRef<HTMLDivElement, TeamRosterProps>(
 
             </div>
             
-            <div className="relative space-y-1 md:space-y-2 flex-1 flex flex-col justify-around items-center">
+            <div className="relative space-y-0 sm:space-y-1 md:space-y-2 flex-1 flex flex-col justify-around items-center">
                 {renderFormation()}
             </div>
         </div>
@@ -121,3 +121,5 @@ const TeamRoster = React.forwardRef<HTMLDivElement, TeamRosterProps>(
 TeamRoster.displayName = "TeamRoster";
 
 export { TeamRoster };
+
+    

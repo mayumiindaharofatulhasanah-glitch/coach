@@ -125,10 +125,10 @@ export default function Home() {
   return (
     <div className="bg-background min-h-screen">
       <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto flex h-16 items-center justify-between space-x-4 px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-4">
-            <ShieldCheck className="h-8 w-8 text-primary" />
-            <h1 className="text-2xl font-bold tracking-tighter text-foreground">
+        <div className="container mx-auto flex h-14 items-center justify-between space-x-2 px-4 sm:h-16 sm:space-x-4 sm:px-6 lg:px-8">
+          <div className="flex items-center space-x-2 sm:space-x-4">
+            <ShieldCheck className="h-7 w-7 text-primary sm:h-8 sm:w-8" />
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tighter text-foreground">
               Field Commander
             </h1>
           </div>
@@ -139,12 +139,12 @@ export default function Home() {
       <main className="container mx-auto p-4 sm:p-6 lg:p-8">
         <div className="flex flex-col space-y-8">
             <div className="space-y-6">
-                <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-semibold">Team Formation</h2>
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                    <h2 className="text-lg sm:text-xl font-semibold">Team Formation</h2>
                     <div className="flex items-center gap-2">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="outline">
+                                <Button variant="outline" size="sm" className="h-9">
                                     <FormationIcon formation={formations[formation]} className="h-6 w-8 mr-2" />
                                     <span>{formation}</span>
                                     <ChevronDown className="h-4 w-4 ml-2" />
@@ -185,7 +185,7 @@ export default function Home() {
 
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="outline" size="icon">
+                                <Button variant="outline" size="icon" className="h-9 w-9">
                                     <Download className="h-4 w-4" />
                                     <span className="sr-only">Print As</span>
                                 </Button>
@@ -217,7 +217,7 @@ export default function Home() {
                   formation={formations[formation]}
                 />
               ) : (
-                <Skeleton className="w-full aspect-[1/1.5] sm:aspect-video" />
+                <Skeleton className="w-full aspect-[1.4/1] md:aspect-[1.5/1]" />
               )}
               
               <SubstitutionBench
@@ -236,3 +236,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

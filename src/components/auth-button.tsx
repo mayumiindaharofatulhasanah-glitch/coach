@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useAuth } from "@/hooks/use-auth";
@@ -23,9 +24,10 @@ export function AuthButton() {
 
   if (!user) {
     return (
-      <Button onClick={signIn} variant="outline">
+      <Button onClick={signIn} variant="outline" size="sm" className="h-9">
         <Image src="/google.svg" alt="Google logo" width={16} height={16} className="mr-2" />
-        Continue with Google
+        <span className="hidden sm:inline">Continue with Google</span>
+        <span className="sm:hidden">Sign In</span>
       </Button>
     );
   }
@@ -60,3 +62,5 @@ export function AuthButton() {
     </DropdownMenu>
   );
 }
+
+    
