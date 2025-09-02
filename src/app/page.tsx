@@ -81,42 +81,40 @@ export default function Home() {
       </header>
 
       <main className="container mx-auto p-4 sm:p-6 lg:p-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 md:gap-8">
-          <div className="md:col-span-2 space-y-8">
-            <div className="flex justify-end items-center gap-4">
-              <label htmlFor="formation-select" className="text-sm font-medium">Formation</label>
-              <Select onValueChange={(value) => handleFormationChange(value as Formation)} defaultValue={formation}>
-                <SelectTrigger id="formation-select" className="w-[120px]">
-                  <SelectValue placeholder="Select..." />
-                </SelectTrigger>
-                <SelectContent>
-                  {Object.keys(formations).map(f => (
-                    <SelectItem key={f} value={f}>{f}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            {isClient ? (
-              <TeamRoster
-                players={onFieldPlayers}
-                onPlayerDrop={handlePlayerDrop}
-                formation={formations[formation]}
-              />
-            ) : (
-              <Skeleton className="aspect-video w-full" />
-            )}
-            <SubstitutionBench
-                players={benchPlayers}
+        <div className="flex flex-col space-y-8">
+          <div className="flex justify-end items-center gap-4">
+            <label htmlFor="formation-select" className="text-sm font-medium">Formation</label>
+            <Select onValueChange={(value) => handleFormationChange(value as Formation)} defaultValue={formation}>
+              <SelectTrigger id="formation-select" className="w-[120px]">
+                <SelectValue placeholder="Select..." />
+              </SelectTrigger>
+              <SelectContent>
+                {Object.keys(formations).map(f => (
+                  <SelectItem key={f} value={f}>{f}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          
+          {isClient ? (
+            <TeamRoster
+              players={onFieldPlayers}
+              onPlayerDrop={handlePlayerDrop}
+              formation={formations[formation]}
             />
-          </div>
+          ) : (
+            <Skeleton className="aspect-[2/1] w-full" />
+          )}
+          
+          <SubstitutionBench
+              players={benchPlayers}
+          />
 
-          <div className="space-y-8 mt-8 md:mt-0">
-             {isClient ? (
-              <SubstitutionSuggestionTool allPlayers={players} />
-            ) : (
-              <Skeleton className="h-64 w-full" />
-            )}
-          </div>
+          {isClient ? (
+            <SubstitutionSuggestionTool allPlayers={players} />
+          ) : (
+            <Skeleton className="h-64 w-full" />
+          )}
         </div>
       </main>
     </div>
