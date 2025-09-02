@@ -88,17 +88,18 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         className="p-2 sm:p-4"
       >
         <div 
-          className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-r p-2 sm:p-4 rounded-lg border-2 border-green-500/30 relative aspect-[16/9] flex justify-around"
+          className="bg-[#3A5D3B] p-2 sm:p-4 rounded-lg border-2 border-white/10 relative aspect-[1/1.5] md:aspect-[16/9] flex justify-around"
+          style={{ background: 'radial-gradient(circle, #4a7d4a, #3a5d3b)' }}
         >
             {/* Field Markings */}
-            <div className="absolute inset-0 opacity-50">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 md:w-48 md:h-48 border-2 border-green-400/40 rounded-full"></div>
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 bg-green-400/50 rounded-full"></div>
-              <div className="absolute left-1/2 top-0 bottom-0 w-px bg-green-400/40"></div>
+            <div className="absolute inset-0 opacity-20">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[25%] md:w-[20%] md:h-[40%] border-2 border-white rounded-full"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-white rounded-full"></div>
+              <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white"></div>
               
               {/* Goal areas */}
-              <div className="absolute left-0 top-[20%] bottom-[20%] w-[18%] border-y-2 border-r-2 border-green-400/40 rounded-r-lg"></div>
-              <div className="absolute right-0 top-[20%] bottom-[20%] w-[18%] border-y-2 border-l-2 border-green-400/40 rounded-l-lg"></div>
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 h-[30%] w-[12%] border-y-2 border-r-2 border-white rounded-r-lg"></div>
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 h-[30%] w-[12%] border-y-2 border-l-2 border-white rounded-l-lg"></div>
 
             </div>
             
