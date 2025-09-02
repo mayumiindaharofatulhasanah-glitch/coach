@@ -2,12 +2,9 @@
 "use client";
 
 import type { Player } from "@/lib/types";
-import { Card, CardContent } from "@/components/ui/card";
-import Image from "next/image";
-import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import React from "react";
-import { Badge } from "./ui/badge";
+import { Progress } from "@/components/ui/progress";
 
 interface PlayerCardProps {
   player: Player;
@@ -16,7 +13,6 @@ interface PlayerCardProps {
 }
 
 export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
-  const cardRef = React.useRef<HTMLDivElement>(null);
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -27,7 +23,7 @@ export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
   };
 
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault(); // Necessary to allow dropping
+    e.preventDefault(); 
   };
 
   const getPositionGroup = (position: string) => {
@@ -39,51 +35,52 @@ export function PlayerCard({ player, onDrop, isDropTarget }: PlayerCardProps) {
   };
 
   const positionGroup = getPositionGroup(player.position);
+  
+  const positionColor: {[key:string]: string} = {
+    'GK': 'hsl(var(--accent))',
+    'DEF': 'hsl(var(--chart-2))',
+    'MID': 'hsl(var(--chart-4))',
+    'FWD': 'hsl(var(--chart-1))',
+  };
 
   return (
-    <Card
-      ref={cardRef}
+    <div
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       className={cn(
-        "bg-card/80 backdrop-blur-sm rounded-xl overflow-hidden transition-all duration-300 ease-out",
-        "hover:shadow-lg hover:shadow-primary/10",
-        isDropTarget ? "ring-2 ring-accent" : "ring-1 ring-border",
-        "relative group"
+        "relative flex flex-col items-center justify-center w-20 h-24 text-center transition-all duration-300 ease-out",
+        isDropTarget && "scale-110"
       )}
     >
-      <CardContent className="p-2 text-center relative">
-        <Image
-          src={player.avatarUrl}
-          alt={player.playerName}
-          width={80}
-          height={100}
-          className="rounded-md border-2 border-primary/50 mx-auto object-cover object-top transition-transform duration-300 group-hover:scale-110"
-          data-ai-hint="player portrait"
-        />
-        <Badge 
-            variant="secondary" 
-            className="absolute top-1 left-1 text-xs px-1 py-0"
-            style={{
-                backgroundColor: positionGroup === 'GK' ? 'hsl(var(--accent))' : positionGroup === 'DEF' ? 'hsl(var(--chart-2))' : positionGroup === 'MID' ? 'hsl(var(--chart-4))' : 'hsl(var(--chart-1))',
-                color: 'hsl(var(--primary-foreground))'
-            }}
-        >
-            {player.position}
-        </Badge>
-        <p className="font-bold text-sm mt-2 truncate">{player.playerName}</p>
-        <p className="text-xs text-muted-foreground">#{player.jerseyNumber}</p>
-        <div className="w-full px-2">
-            <Progress value={player.energyLevel} className="h-1 mt-1" indicatorClassName={
-                player.energyLevel > 65 ? "bg-green-500" : player.energyLevel > 35 ? "bg-yellow-500" : "bg-red-500"
-            } />
+        <div className={cn(
+            "relative w-16 h-16 rounded-full flex items-center justify-center transition-all",
+            "bg-card/80 backdrop-blur-sm ring-2",
+            isDropTarget ? "ring-accent" : "ring-border"
+        )}>
+            <div 
+                className="absolute inset-0.5 rounded-full"
+                style={{
+                    backgroundColor: positionColor[positionGroup] || 'hsl(var(--muted))',
+                    opacity: 0.5
+                }}
+            />
+             <div className="absolute w-full h-full rounded-full">
+                <Progress value={player.energyLevel} className="h-full w-full rounded-full bg-transparent" 
+                    style={{clipPath: 'circle(50% at 50% 50%)'}}
+                    indicatorClassName={cn("opacity-30", 
+                    player.energyLevel > 65 ? "bg-green-500" : player.energyLevel > 35 ? "bg-yellow-500" : "bg-red-500"
+                )} />
+             </div>
+            <span className="relative font-bold text-lg z-10 text-primary-foreground">
+                {player.position}
+            </span>
+            {isDropTarget && (
+                <div className="absolute inset-0 bg-accent/50 rounded-full flex items-center justify-center pointer-events-none">
+                    <p className="text-accent-foreground font-bold text-xs">SUB</p>
+                </div>
+            )}
         </div>
-      </CardContent>
-      {isDropTarget && (
-         <div className="absolute inset-0 bg-accent/30 rounded-xl flex items-center justify-center pointer-events-none">
-            <p className="text-accent-foreground font-bold text-xs">SUB</p>
-         </div>
-      )}
-    </Card>
+      <p className="font-semibold text-xs mt-2 truncate w-full bg-background/50 backdrop-blur-sm px-1 py-0.5 rounded">{player.playerName}</p>
+    </div>
   );
 }
