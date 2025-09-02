@@ -9,16 +9,11 @@ import { SubstitutionBench } from "@/components/substitution-bench";
 import { SubstitutionSuggestionTool } from "@/components/substitution-suggestion-tool";
 import { ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import type { Formation } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FormationIcon } from "@/components/formation-icon";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
@@ -73,7 +68,7 @@ export default function Home() {
   return (
     <div className="bg-background min-h-screen">
       <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto flex h-16 items-center space-x-4 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto flex h-16 items-center space-x-4 px-4 sm:px-6 lg:px-8">
           <ShieldCheck className="h-8 w-8 text-primary" />
           <h1 className="text-2xl font-bold tracking-tighter text-foreground">
             Field Commander
@@ -81,29 +76,25 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="container mx-auto p-4 sm:p-6 lg:p-8">
+      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
         <div className="flex flex-col space-y-8">
-          <div className="flex justify-end items-center gap-4">
-            <label htmlFor="formation-select" className="text-sm font-medium">Formation</label>
-            <Select onValueChange={(value) => handleFormationChange(value as Formation)} defaultValue={formation}>
-              <SelectTrigger id="formation-select" className="w-[180px]">
-                <SelectValue placeholder="Select..." />
-              </SelectTrigger>
-              <SelectContent>
-                {(Object.keys(formations) as Formation[]).map(f => (
-                  <SelectItem key={f} value={f}>
-                    <div className="flex items-center gap-3">
-                      <FormationIcon formation={formations[f]} className="h-5 w-8" />
-                      <span>{f}</span>
-                    </div>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
           
           <div className="flex flex-col lg:flex-row gap-8">
-            <div className="flex-grow lg:w-2/3 space-y-8">
+            <div className="flex-grow lg:w-3/4 space-y-4">
+              <div className="flex items-center justify-center gap-2 md:gap-4 p-2 rounded-lg bg-card border">
+                {(Object.keys(formations) as Formation[]).map(f => (
+                  <Button
+                    key={f}
+                    variant={formation === f ? "default" : "ghost"}
+                    onClick={() => handleFormationChange(f)}
+                    className="flex-col md:flex-row h-auto md:h-10 gap-2 md:gap-3 px-3 py-2"
+                  >
+                    <FormationIcon formation={formations[f]} className="h-8 w-10 md:h-6 md:w-8" />
+                    <span className="text-xs md:text-sm">{f}</span>
+                  </Button>
+                ))}
+              </div>
+
               {isClient ? (
                 <TeamRoster
                   players={onFieldPlayers}
@@ -111,14 +102,14 @@ export default function Home() {
                   formation={formations[formation]}
                 />
               ) : (
-                <Skeleton className="aspect-[1/1.5] md:aspect-[2/1] lg:aspect-[1/1.2] w-full" />
+                <Skeleton className="aspect-[1/1.5] md:aspect-[2/1] lg:aspect-[1.5/1] w-full" />
               )}
               
               <SubstitutionBench
                   players={benchPlayers}
               />
             </div>
-            <div className="lg:w-1/3">
+            <div className="lg:w-1/4">
               {isClient ? (
                 <SubstitutionSuggestionTool allPlayers={players} />
               ) : (
@@ -131,3 +122,4 @@ export default function Home() {
     </div>
   );
 }
+

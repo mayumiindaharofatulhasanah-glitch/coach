@@ -3,7 +3,7 @@
 
 import type { Player } from "@/lib/types";
 import { PlayerCard } from "./player-card";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import type { FormationLayout } from "@/lib/types";
 
 interface TeamRosterProps {
@@ -64,11 +64,11 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
       if (groupPlayers.length === 0) return null;
 
       return (
-        <div key={group} className="flex justify-around items-center gap-2 py-2 h-1/4 w-full">
+        <div key={group} className="flex justify-around items-center gap-2 py-2 h-1/5 w-full">
           {groupPlayers.map(player => (
             <div 
               key={player.id} 
-              className="w-16 md:w-24 h-full flex items-center justify-center"
+              className="w-16 h-full flex items-center justify-center"
             >
               <PlayerCard 
                 player={player}
@@ -83,10 +83,6 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
 
   return (
     <Card className="bg-card/50 overflow-hidden">
-        <CardHeader>
-            <CardTitle>On The Field</CardTitle>
-            <CardDescription>Drag players from the bench to substitute.</CardDescription>
-        </CardHeader>
       <CardContent 
         className="p-2 sm:p-4"
         style={{ perspective: '1000px' }}
