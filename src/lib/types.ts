@@ -23,17 +23,19 @@ export type AITeamAdvice = {
 };
 
 
-export type Formation = "4-3-3" | "4-4-2" | "3-5-2";
+export type Formation = "4-3-3" | "4-4-2" | "3-5-2" | "4-3-2-1";
 
 export interface FormationLayout {
   GK: number;
   DEF: number;
   MID: number;
   FWD: number;
+  AM?: number;
 }
 
 export interface Formations {
   "4-3-3": FormationLayout;
   "4-4-2": FormationLayout;
   "3-5-2": FormationLayout;
+  "4-3-2-1": FormationLayout;
 }

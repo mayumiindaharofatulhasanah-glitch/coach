@@ -27,4 +27,5 @@ export const formations: Formations = {
   "4-3-3": { FWD: 3, MID: 3, DEF: 4, GK: 1 },
   "4-4-2": { FWD: 2, MID: 4, DEF: 4, GK: 1 },
   "3-5-2": { FWD: 2, MID: 5, DEF: 3, GK: 1 },
+  "4-3-2-1": { FWD: 1, AM: 2, MID: 3, DEF: 4, GK: 1 },
 };
