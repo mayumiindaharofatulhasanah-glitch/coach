@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState } from "react";
 import type { Player } from "@/lib/types";
 import { PlayerCard } from "./player-card";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -22,20 +21,9 @@ const positionToGroup: {[key: string]: string} = {
 
 
 export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps) {
-  const [dropTargetId, setDropTargetId] = useState<number | null>(null);
 
   const handleDrop = (draggedPlayerId: number, targetPlayerId: number) => {
     onPlayerDrop(draggedPlayerId, targetPlayerId);
-    setDropTargetId(null);
-  };
-
-  const handleDragOverPlayer = (e: React.DragEvent, playerId: number) => {
-    e.preventDefault();
-    setDropTargetId(playerId);
-  };
-
-  const handleDragLeaveField = () => {
-    setDropTargetId(null);
   };
   
   const renderFormation = () => {
@@ -78,13 +66,11 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
           {groupPlayers.map(player => (
             <div 
               key={player.id} 
-              className="w-24 md:w-28 h-full flex items-center justify-center"
-              onDragOver={(e) => handleDragOverPlayer(e, player.id)}
+              className="w-24 h-full flex items-center justify-center"
             >
               <PlayerCard 
                 player={player}
                 onDrop={handleDrop}
-                isDropTarget={dropTargetId === player.id}
               />
             </div>
           ))}
@@ -100,11 +86,10 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
             <CardDescription>Drag players from the bench to substitute.</CardDescription>
         </CardHeader>
       <CardContent 
-        className="p-4"
-        onDragLeave={handleDragLeaveField}
+        className="p-2 sm:p-4"
       >
         <div 
-          className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-b p-4 rounded-lg border-2 border-green-500/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around"
+          className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-b p-2 sm:p-4 rounded-lg border-2 border-green-500/30 relative aspect-[3/4] md:aspect-video flex flex-col justify-around"
         >
             {/* Field Markings */}
             <div className="absolute inset-0 opacity-50">
@@ -115,7 +100,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
               <div className="absolute bottom-0 left-[15%] right-[15%] h-[15%] border-x-2 border-t-2 border-green-400/40 rounded-t-lg"></div>
             </div>
             
-            <div className="relative space-y-2 md:space-y-6 flex-1 flex flex-col justify-around items-center">
+            <div className="relative space-y-1 md:space-y-2 flex-1 flex flex-col justify-around items-center">
                 {renderFormation()}
             </div>
         </div>

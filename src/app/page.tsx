@@ -81,8 +81,8 @@ export default function Home() {
       </header>
 
       <main className="container mx-auto p-4 sm:p-6 lg:p-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8">
-          <div className="lg:col-span-2 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 md:gap-8">
+          <div className="md:col-span-2 space-y-8">
             <div className="flex justify-end items-center gap-4">
               <label htmlFor="formation-select" className="text-sm font-medium">Formation</label>
               <Select onValueChange={(value) => handleFormationChange(value as Formation)} defaultValue={formation}>
@@ -110,7 +110,7 @@ export default function Home() {
             />
           </div>
 
-          <div className="space-y-8 mt-8 lg:mt-0">
+          <div className="space-y-8 mt-8 md:mt-0">
              {isClient ? (
               <SubstitutionSuggestionTool allPlayers={players} />
             ) : (
