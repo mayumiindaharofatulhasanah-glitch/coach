@@ -1,6 +1,7 @@
 
 "use client";
 
+import React from "react";
 import type { Player } from "@/lib/types";
 import { PlayerCard } from "./player-card";
 import { Card, CardContent } from "@/components/ui/card";
@@ -20,7 +21,8 @@ const positionToGroup: {[key: string]: string} = {
 };
 
 
-export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps) {
+const TeamRoster = React.forwardRef<HTMLDivElement, TeamRosterProps>(
+  ({ players, onPlayerDrop, formation }, ref) => {
 
   const handleDrop = (draggedPlayerId: number, targetPlayerId: number) => {
     onPlayerDrop(draggedPlayerId, targetPlayerId);
@@ -82,7 +84,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
   };
 
   return (
-    <Card className="bg-card/50 overflow-hidden">
+    <Card className="bg-card/50 overflow-hidden" ref={ref}>
       <CardContent 
         className="p-2 sm:p-4"
         style={{ perspective: '1000px' }}
@@ -114,4 +116,8 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
       </CardContent>
     </Card>
   );
-}
+});
+
+TeamRoster.displayName = "TeamRoster";
+
+export { TeamRoster };

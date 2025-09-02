@@ -1,13 +1,13 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { Player } from "@/lib/types";
 import { initialPlayers, formations } from "@/lib/data";
 import { TeamRoster } from "@/components/team-roster";
 import { SubstitutionBench } from "@/components/substitution-bench";
 import { SubstitutionSuggestionTool } from "@/components/substitution-suggestion-tool";
-import { ChevronDown, ShieldCheck } from "lucide-react";
+import { ChevronDown, ShieldCheck, Download, FileImage, FileText, Video } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { Formation } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,9 +19,12 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { AuthButton } from "@/components/auth-button";
+import html2canvas from 'html2canvas';
+import jsPDF from 'jspdf';
 
 
 export default function Home() {
@@ -29,6 +32,8 @@ export default function Home() {
   const [formation, setFormation] = useState<Formation>("4-3-3");
   const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
+  const rosterRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     setIsClient(true);
@@ -73,6 +78,49 @@ export default function Home() {
     });
   };
 
+  const handleDownload = async (format: 'jpg' | 'pdf') => {
+    if (!rosterRef.current) {
+        toast({ title: "Error", description: "Could not find the roster element to capture.", variant: "destructive" });
+        return;
+    }
+    toast({ title: "Generating Download", description: `Creating your ${format.toUpperCase()} file...` });
+
+    try {
+        const canvas = await html2canvas(rosterRef.current, { 
+            useCORS: true,
+            backgroundColor: null, // Use transparent background
+            scale: 2 // Increase scale for better quality
+        });
+        
+        const imgData = canvas.toDataURL('image/png');
+
+        if (format === 'jpg') {
+            const link = document.createElement('a');
+            link.download = `formation-${formation}.jpg`;
+            link.href = imgData;
+            link.click();
+        } else if (format === 'pdf') {
+            const pdf = new jsPDF({
+                orientation: 'landscape',
+                unit: 'px',
+                format: [canvas.width, canvas.height]
+            });
+            pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+            pdf.save(`formation-${formation}.pdf`);
+        }
+    } catch (error) {
+        console.error("Failed to generate download:", error);
+        toast({ title: "Download Failed", description: "An error occurred while generating the file.", variant: "destructive" });
+    }
+  };
+
+  const handleVideoGeneration = () => {
+    toast({
+        title: "Coming Soon!",
+        description: "Video generation is not yet available but will be in a future update.",
+    });
+  };
+
 
   return (
     <div className="bg-background min-h-screen">
@@ -93,50 +141,77 @@ export default function Home() {
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
                     <h2 className="text-xl font-semibold">Team Formation</h2>
-                    <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                            <Button variant="outline">
-                                <FormationIcon formation={formations[formation]} className="h-6 w-8 mr-2" />
-                                <span>{formation}</span>
-                                <ChevronDown className="h-4 w-4 ml-2" />
-                            </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent className="w-80 p-2">
-                            <ScrollArea className="w-full whitespace-nowrap relative">
-                                <div className="flex w-max space-x-2 pb-2">
-                                    {(Object.keys(formations) as Formation[]).map(f => (
-                                        <DropdownMenuItem 
-                                            key={f} 
-                                            onSelect={() => handleFormationChange(f)} 
-                                            className={cn("p-0 focus:bg-transparent cursor-pointer rounded-lg overflow-hidden", formation === f && "ring-2 ring-primary")}
-                                        >
-                                            <div 
-                                                className="p-2 w-32 flex flex-col items-center justify-center text-center transition-all duration-200 h-full relative"
-                                                style={{ 
-                                                    background: 'radial-gradient(ellipse at center, #4a7d4a, #3a5d3b)',
-                                                }}
+                    <div className="flex items-center gap-2">
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="outline">
+                                    <FormationIcon formation={formations[formation]} className="h-6 w-8 mr-2" />
+                                    <span>{formation}</span>
+                                    <ChevronDown className="h-4 w-4 ml-2" />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent className="w-80 p-2">
+                                <ScrollArea className="w-full whitespace-nowrap relative">
+                                    <div className="flex w-max space-x-2 pb-2">
+                                        {(Object.keys(formations) as Formation[]).map(f => (
+                                            <DropdownMenuItem 
+                                                key={f} 
+                                                onSelect={() => handleFormationChange(f)} 
+                                                className={cn("p-0 focus:bg-transparent cursor-pointer rounded-lg overflow-hidden", formation === f && "ring-2 ring-primary")}
                                             >
-                                                <div className="absolute inset-0 opacity-20 pointer-events-none">
-                                                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[50%] border-2 border-white rounded-full"></div>
-                                                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-white rounded-full"></div>
-                                                  <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white"></div>
-                                                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[25%] border-x-2 border-b-2 border-white rounded-b-lg"></div>
-                                                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60%] h-[25%] border-x-2 border-t-2 border-white rounded-t-lg"></div>
+                                                <div 
+                                                    className="p-2 w-32 flex flex-col items-center justify-center text-center transition-all duration-200 h-full relative"
+                                                    style={{ 
+                                                        background: 'radial-gradient(ellipse at center, #4a7d4a, #3a5d3b)',
+                                                    }}
+                                                >
+                                                    <div className="absolute inset-0 opacity-20 pointer-events-none">
+                                                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[50%] border-2 border-white rounded-full"></div>
+                                                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-white rounded-full"></div>
+                                                      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white"></div>
+                                                      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[25%] border-x-2 border-b-2 border-white rounded-b-lg"></div>
+                                                      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60%] h-[25%] border-x-2 border-t-2 border-white rounded-t-lg"></div>
+                                                    </div>
+                                                    <FormationIcon formation={formations[f]} className="h-12 w-16 mb-2 bg-transparent border-none" />
+                                                    <p className="text-sm font-semibold text-white z-10">{f}</p>
                                                 </div>
-                                                <FormationIcon formation={formations[f]} className="h-12 w-16 mb-2 bg-transparent border-none" />
-                                                <p className="text-sm font-semibold text-white z-10">{f}</p>
-                                            </div>
-                                        </DropdownMenuItem>
-                                    ))}
-                                </div>
-                                <ScrollBar orientation="horizontal" />
-                            </ScrollArea>
-                        </DropdownMenuContent>
-                    </DropdownMenu>
+                                            </DropdownMenuItem>
+                                        ))}
+                                    </div>
+                                    <ScrollBar orientation="horizontal" />
+                                </ScrollArea>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                                <Button variant="outline" size="icon">
+                                    <Download className="h-4 w-4" />
+                                    <span className="sr-only">Print As</span>
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuItem onSelect={() => handleDownload('jpg')}>
+                                    <FileImage className="mr-2 h-4 w-4" />
+                                    <span>Download as JPG</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => handleDownload('pdf')}>
+                                    <FileText className="mr-2 h-4 w-4" />
+                                    <span>Download as PDF</span>
+                                </DropdownMenuItem>
+                                <DropdownMenuSeparator />
+                                <DropdownMenuItem onSelect={handleVideoGeneration}>
+                                    <Video className="mr-2 h-4 w-4" />
+                                    <span>Generate Video</span>
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
                 </div>
 
               {isClient ? (
                 <TeamRoster
+                  ref={rosterRef}
                   players={onFieldPlayers}
                   onPlayerDrop={handlePlayerDrop}
                   formation={formations[formation]}
