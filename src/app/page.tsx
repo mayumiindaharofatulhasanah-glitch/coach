@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import type { Formation } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
+import { FormationIcon } from "@/components/formation-icon";
 
 export default function Home() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
@@ -85,36 +86,46 @@ export default function Home() {
           <div className="flex justify-end items-center gap-4">
             <label htmlFor="formation-select" className="text-sm font-medium">Formation</label>
             <Select onValueChange={(value) => handleFormationChange(value as Formation)} defaultValue={formation}>
-              <SelectTrigger id="formation-select" className="w-[120px]">
+              <SelectTrigger id="formation-select" className="w-[180px]">
                 <SelectValue placeholder="Select..." />
               </SelectTrigger>
               <SelectContent>
-                {Object.keys(formations).map(f => (
-                  <SelectItem key={f} value={f}>{f}</SelectItem>
+                {(Object.keys(formations) as Formation[]).map(f => (
+                  <SelectItem key={f} value={f}>
+                    <div className="flex items-center gap-3">
+                      <FormationIcon formation={formations[f]} className="h-5 w-8" />
+                      <span>{f}</span>
+                    </div>
+                  </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
           
-          {isClient ? (
-            <TeamRoster
-              players={onFieldPlayers}
-              onPlayerDrop={handlePlayerDrop}
-              formation={formations[formation]}
-            />
-          ) : (
-            <Skeleton className="aspect-[2/1] w-full" />
-          )}
-          
-          <SubstitutionBench
-              players={benchPlayers}
-          />
-
-          {isClient ? (
-            <SubstitutionSuggestionTool allPlayers={players} />
-          ) : (
-            <Skeleton className="h-64 w-full" />
-          )}
+          <div className="flex flex-col lg:flex-row gap-8">
+            <div className="flex-grow lg:w-2/3 space-y-8">
+              {isClient ? (
+                <TeamRoster
+                  players={onFieldPlayers}
+                  onPlayerDrop={handlePlayerDrop}
+                  formation={formations[formation]}
+                />
+              ) : (
+                <Skeleton className="aspect-[1/1.5] md:aspect-[2/1] lg:aspect-[1/1.2] w-full" />
+              )}
+              
+              <SubstitutionBench
+                  players={benchPlayers}
+              />
+            </div>
+            <div className="lg:w-1/3">
+              {isClient ? (
+                <SubstitutionSuggestionTool allPlayers={players} />
+              ) : (
+                <Skeleton className="h-64 w-full" />
+              )}
+            </div>
+          </div>
         </div>
       </main>
     </div>
