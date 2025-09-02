@@ -86,7 +86,6 @@ export default function Home() {
 
       <main className="container mx-auto p-4 sm:p-6 lg:p-8">
         <div className="flex flex-col space-y-8">
-          <div className="flex flex-col space-y-8">
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
                     <h2 className="text-xl font-semibold">Team Formation</h2>
@@ -98,32 +97,30 @@ export default function Home() {
                                 <ChevronDown className="h-4 w-4 ml-2" />
                             </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent 
-                            className="w-80 p-2 border-2 border-white/10 relative"
-                            style={{ 
-                                background: 'radial-gradient(ellipse at center, #4a7d4a, #3a5d3b)',
-                                transformStyle: 'preserve-3d'
-                            }}
-                        >
-                            <div className="absolute inset-0 opacity-20 pointer-events-none">
-                              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[50%] border-2 border-white rounded-full"></div>
-                              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-white rounded-full"></div>
-                              <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white"></div>
-                              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[25%] border-x-2 border-b-2 border-white rounded-b-lg"></div>
-                              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60%] h-[25%] border-x-2 border-t-2 border-white rounded-t-lg"></div>
-                            </div>
-
+                        <DropdownMenuContent className="w-80 p-2">
                             <ScrollArea className="w-full whitespace-nowrap relative">
                                 <div className="flex w-max space-x-2 pb-2">
                                     {(Object.keys(formations) as Formation[]).map(f => (
                                         <DropdownMenuItem 
                                             key={f} 
                                             onSelect={() => handleFormationChange(f)} 
-                                            className={cn("p-0 focus:bg-transparent cursor-pointer", formation === f && "bg-accent/50")}
+                                            className={cn("p-0 focus:bg-transparent cursor-pointer rounded-lg overflow-hidden", formation === f && "ring-2 ring-primary")}
                                         >
-                                            <div className="p-2 w-32 flex flex-col items-center justify-center text-center transition-all duration-200 h-full ring-1 ring-border rounded-lg bg-card/80 backdrop-blur-sm hover:bg-muted/80">
-                                                <FormationIcon formation={formations[f]} className="h-12 w-16 mb-2" />
-                                                <p className="text-sm font-semibold text-primary-foreground">{f}</p>
+                                            <div 
+                                                className="p-2 w-32 flex flex-col items-center justify-center text-center transition-all duration-200 h-full relative"
+                                                style={{ 
+                                                    background: 'radial-gradient(ellipse at center, #4a7d4a, #3a5d3b)',
+                                                }}
+                                            >
+                                                <div className="absolute inset-0 opacity-20 pointer-events-none">
+                                                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[50%] border-2 border-white rounded-full"></div>
+                                                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-white rounded-full"></div>
+                                                  <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white"></div>
+                                                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[60%] h-[25%] border-x-2 border-b-2 border-white rounded-b-lg"></div>
+                                                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[60%] h-[25%] border-x-2 border-t-2 border-white rounded-t-lg"></div>
+                                                </div>
+                                                <FormationIcon formation={formations[f]} className="h-12 w-16 mb-2 bg-transparent border-none" />
+                                                <p className="text-sm font-semibold text-white z-10">{f}</p>
                                             </div>
                                         </DropdownMenuItem>
                                     ))}
@@ -155,7 +152,6 @@ export default function Home() {
                 <Skeleton className="h-full w-full" />
               )}
             </div>
-          </div>
         </div>
       </main>
     </div>
