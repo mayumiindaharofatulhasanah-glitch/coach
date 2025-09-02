@@ -34,7 +34,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         return groupPlayers;
     }
     
-    const positionGroupOrder = ['GK', 'DEF', 'MID', 'FWD'];
+    const positionGroupOrder = ['FWD', 'MID', 'DEF', 'GK'];
     const formationPlayers: {[key: string]: Player[]} = {
         GK: getPlayersForGroup('GK', formation.GK),
         DEF: getPlayersForGroup('DEF', formation.DEF),
@@ -61,11 +61,11 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
       if (groupPlayers.length === 0) return null;
 
       return (
-        <div key={group} className="flex flex-col justify-around items-center gap-2 px-2 w-1/4 h-full">
+        <div key={group} className="flex justify-around items-center gap-2 py-2 h-1/4 w-full">
           {groupPlayers.map(player => (
             <div 
               key={player.id} 
-              className="w-full h-24 flex items-center justify-center"
+              className="w-24 h-full flex items-center justify-center"
             >
               <PlayerCard 
                 player={player}
@@ -86,24 +86,29 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         </CardHeader>
       <CardContent 
         className="p-2 sm:p-4"
+        style={{ perspective: '1000px' }}
       >
         <div 
-          className="bg-[#3A5D3B] p-2 sm:p-4 rounded-lg border-2 border-white/10 relative aspect-[1/1.5] md:aspect-[16/9] flex justify-around"
-          style={{ background: 'radial-gradient(circle, #4a7d4a, #3a5d3b)' }}
+          className="p-2 sm:p-4 rounded-lg border-2 border-white/10 relative aspect-[1/1.5] flex flex-col justify-around"
+          style={{ 
+            background: 'radial-gradient(circle, #4a7d4a, #3a5d3b)',
+            transform: 'rotateX(25deg)',
+            transformStyle: 'preserve-3d'
+          }}
         >
             {/* Field Markings */}
             <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[25%] md:w-[20%] md:h-[40%] border-2 border-white rounded-full"></div>
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40%] h-[25%] md:w-[40%] md:h-[20%] border-2 border-white rounded-full"></div>
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-white rounded-full"></div>
               <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white"></div>
               
               {/* Goal areas */}
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 h-[30%] w-[12%] border-y-2 border-r-2 border-white rounded-r-lg"></div>
-              <div className="absolute right-0 top-1/2 -translate-y-1/2 h-[30%] w-[12%] border-y-2 border-l-2 border-white rounded-l-lg"></div>
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[50%] h-[15%] border-x-2 border-b-2 border-white rounded-b-lg"></div>
+              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[50%] h-[15%] border-x-2 border-t-2 border-white rounded-t-lg"></div>
 
             </div>
             
-            <div className="relative space-x-1 md:space-x-2 flex-1 flex justify-around items-center">
+            <div className="relative space-y-1 md:space-y-2 flex-1 flex flex-col justify-around items-center">
                 {renderFormation()}
             </div>
         </div>

@@ -29,6 +29,7 @@ export function PlayerCard({ player, onDrop }: PlayerCardProps) {
       onDrop={handleDrop}
       onDragOver={handleDragOver}
       className="relative flex flex-col items-center justify-center text-center transition-all duration-300 ease-out w-20"
+      style={{ transform: 'rotateX(-25deg)'}}
     >
       <div
         className={cn(
