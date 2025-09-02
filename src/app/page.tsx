@@ -7,13 +7,21 @@ import { initialPlayers, formations } from "@/lib/data";
 import { TeamRoster } from "@/components/team-roster";
 import { SubstitutionBench } from "@/components/substitution-bench";
 import { SubstitutionSuggestionTool } from "@/components/substitution-suggestion-tool";
-import { ShieldCheck } from "lucide-react";
+import { ChevronDown, ShieldCheck } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import type { Formation } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FormationIcon } from "@/components/formation-icon";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+
 
 export default function Home() {
   const [players, setPlayers] = useState<Player[]>(initialPlayers);
@@ -68,7 +76,7 @@ export default function Home() {
   return (
     <div className="bg-background min-h-screen">
       <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto flex h-16 items-center space-x-4 px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto flex h-16 items-center space-x-4 px-4 sm:px-6 lg:px-8">
           <ShieldCheck className="h-8 w-8 text-primary" />
           <h1 className="text-2xl font-bold tracking-tighter text-foreground">
             Field Commander
@@ -76,24 +84,41 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+      <main className="container mx-auto p-4 sm:p-6 lg:p-8">
         <div className="flex flex-col space-y-8">
-          
-          <div className="flex flex-col lg:flex-row gap-8">
-            <div className="flex-grow lg:w-3/4 space-y-4">
-              <div className="flex items-center justify-center gap-2 md:gap-4 p-2 rounded-lg bg-card border">
-                {(Object.keys(formations) as Formation[]).map(f => (
-                  <Button
-                    key={f}
-                    variant={formation === f ? "default" : "ghost"}
-                    onClick={() => handleFormationChange(f)}
-                    className="flex-col md:flex-row h-auto md:h-10 gap-2 md:gap-3 px-3 py-2"
-                  >
-                    <FormationIcon formation={formations[f]} className="h-8 w-10 md:h-6 md:w-8" />
-                    <span className="text-xs md:text-sm">{f}</span>
-                  </Button>
-                ))}
-              </div>
+          <div className="flex flex-col lg:grid lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2 space-y-6">
+                <div className="flex items-center justify-between">
+                    <h2 className="text-xl font-semibold">Team Formation</h2>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button variant="outline">
+                                <FormationIcon formation={formations[formation]} className="h-6 w-8 mr-2" />
+                                <span>{formation}</span>
+                                <ChevronDown className="h-4 w-4 ml-2" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent className="w-80 p-2">
+                            <ScrollArea className="w-full whitespace-nowrap">
+                                <div className="flex w-max space-x-2 pb-2">
+                                    {(Object.keys(formations) as Formation[]).map(f => (
+                                        <DropdownMenuItem 
+                                            key={f} 
+                                            onSelect={() => handleFormationChange(f)} 
+                                            className={cn("p-0 focus:bg-transparent cursor-pointer", formation === f && "bg-accent/50")}
+                                        >
+                                            <div className="p-2 w-32 flex flex-col items-center justify-center text-center transition-all duration-200 h-full ring-1 ring-border rounded-lg bg-card hover:bg-muted">
+                                                <FormationIcon formation={formations[f]} className="h-12 w-16 mb-2" />
+                                                <p className="text-sm font-semibold">{f}</p>
+                                            </div>
+                                        </DropdownMenuItem>
+                                    ))}
+                                </div>
+                                <ScrollBar orientation="horizontal" />
+                            </ScrollArea>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                </div>
 
               {isClient ? (
                 <TeamRoster
@@ -102,18 +127,18 @@ export default function Home() {
                   formation={formations[formation]}
                 />
               ) : (
-                <Skeleton className="aspect-[1/1.5] md:aspect-[2/1] lg:aspect-[1.5/1] w-full" />
+                <Skeleton className="aspect-[1/1.5] md:aspect-[1.5/1] w-full" />
               )}
               
               <SubstitutionBench
                   players={benchPlayers}
               />
             </div>
-            <div className="lg:w-1/4">
+            <div className="lg:col-span-1">
               {isClient ? (
                 <SubstitutionSuggestionTool allPlayers={players} />
               ) : (
-                <Skeleton className="h-64 w-full" />
+                <Skeleton className="h-full w-full" />
               )}
             </div>
           </div>
@@ -122,4 +147,3 @@ export default function Home() {
     </div>
   );
 }
-
