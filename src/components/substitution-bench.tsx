@@ -5,6 +5,7 @@ import type { Player } from "@/lib/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
 import { ScrollArea, ScrollBar } from "./ui/scroll-area";
 import { Badge } from "./ui/badge";
+import Image from "next/image";
 
 interface SubstitutionBenchProps {
   players: Player[];
@@ -37,8 +38,11 @@ export function SubstitutionBench({
                     <div
                       className="p-2 w-32 flex flex-col items-center justify-center text-center transition-all duration-200 h-full ring-1 ring-border rounded-lg bg-card hover:bg-muted"
                     >
-                      <div className="flex items-center gap-3">
-                          <Badge variant="secondary" className="text-sm">{player.position}</Badge>
+                      <div className="relative w-16 h-20 rounded-md overflow-hidden mb-2">
+                        <Image src={player.avatarUrl} alt={player.playerName} width={64} height={80} className="object-cover w-full h-full" />
+                      </div>
+                      <div className="flex items-center gap-2">
+                          <Badge variant="secondary" className="text-xs">{player.position}</Badge>
                           <p className="text-sm font-semibold truncate">{player.playerName}</p>
                       </div>
                     </div>

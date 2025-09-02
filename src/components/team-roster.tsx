@@ -88,7 +88,7 @@ export function TeamRoster({ players, onPlayerDrop, formation }: TeamRosterProps
         className="p-2 sm:p-4"
       >
         <div 
-          className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-r p-2 sm:p-4 rounded-lg border-2 border-green-500/30 relative aspect-video flex justify-around"
+          className="bg-green-900/90 from-green-800 to-green-900 bg-gradient-to-r p-2 sm:p-4 rounded-lg border-2 border-green-500/30 relative aspect-[16/9] flex justify-around"
         >
             {/* Field Markings */}
             <div className="absolute inset-0 opacity-50">
