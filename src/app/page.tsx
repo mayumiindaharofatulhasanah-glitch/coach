@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { AuthButton } from "@/components/auth-button";
 
 
 export default function Home() {
@@ -76,11 +77,14 @@ export default function Home() {
   return (
     <div className="bg-background min-h-screen">
       <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto flex h-16 items-center space-x-4 px-4 sm:px-6 lg:px-8">
-          <ShieldCheck className="h-8 w-8 text-primary" />
-          <h1 className="text-2xl font-bold tracking-tighter text-foreground">
-            Field Commander
-          </h1>
+        <div className="container mx-auto flex h-16 items-center justify-between space-x-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center space-x-4">
+            <ShieldCheck className="h-8 w-8 text-primary" />
+            <h1 className="text-2xl font-bold tracking-tighter text-foreground">
+              Field Commander
+            </h1>
+          </div>
+          <AuthButton />
         </div>
       </header>
 
